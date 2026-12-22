@@ -1,0 +1,35 @@
+name: Update Doa Harian 04.45 WITA
+
+on:
+  schedule:
+    # 20:45 UTC = 04:45 WITA setiap hari
+    - cron: '45 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-doa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Jalankan skrip pembaruan doa
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node update-doa-0445.mjs
+
+      - name: Commit & Push doa-harian.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add doa-harian.json
+          git diff --staged --quiet || git commit -m "Update doa harian 04.45 WITA"
+          git push
