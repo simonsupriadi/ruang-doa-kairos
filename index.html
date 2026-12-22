@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Doa Kairos • Kairos Church</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-soft: #efe9df;
+      --text: #221d17;
+      --muted: #6e6459;
+      --border: #e3dacf;
+      --accent: #b4833e;
+      --accent-soft: #f5ebd8;
+      --accent-text: #7a541e;
+    }
+    html.dark {
+      --bg: #14120f;
+      --surface: #1d1a15;
+      --surface-soft: #26221c;
+      --text: #f3ede4;
+      --muted: #a69b8d;
+      --border: #332d25;
+      --accent: #d4a65a;
+      --accent-soft: #2e2517;
+      --accent-text: #f0ca86;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+    }
+    .soft-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+    }
+    .pill-accent {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #1c160d;
+      font-weight: 600;
+    }
+    .breath-ring {
+      transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+    }
+    .breath-expand {
+      transform: scale(1.12);
+      opacity: 1;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-24 md:pb-10">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background: color-mix(in srgb, var(--surface) 88%, transparent); border-color: var(--border);">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center font-serif font-semibold text-lg shrink-0 pill-accent border" style="border-color: var(--border);">K</div>
+        <div class="min-w-0">
+          <h1 class="font-semibold text-base leading-tight truncate">Ruang Doa Kairos</h1>
+          <p class="text-xs truncate" style="color: var(--muted);">Kairos Church • Denpasar, Bali</p>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 p-1 rounded-2xl soft-box">
+        <button data-tab="fajar" class="nav-btn px-3 py-1.5 rounded-xl text-sm font-medium transition">Fajar</button>
+        <button data-tab="fokus" class="nav-btn px-3 py-1.5 rounded-xl text-sm font-medium transition">Fokus</button>
+        <button data-tab="jemaat" class="nav-btn px-3 py-1.5 rounded-xl text-sm font-medium transition">Jemaat</button>
+        <button data-tab="pujian" class="nav-btn px-3 py-1.5 rounded-xl text-sm font-medium transition">Pujian</button>
+        <button data-tab="setelan" class="nav-btn px-3 py-1.5 rounded-xl text-sm font-medium transition">Setelan</button>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="syncTextDesktop" class="hidden lg:inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full soft-box" style="color: var(--muted);">Siap</span>
+        <button id="themeToggle" class="w-10 h-10 rounded-xl soft-box flex items-center justify-center text-base" title="Ganti Tema" aria-label="Ganti Tema">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-5">
+
+    <!-- TAB: FAJAR -->
+    <section id="tab-fajar" class="tab-panel space-y-5">
+      <div class="card p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="heroCyclePill" class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full pill-accent">Siklus Harian</span>
+          <span id="heroClockPill" class="text-xs font-medium px-3 py-1 rounded-full soft-box" style="color: var(--muted);">05:00 WITA</span>
+        </div>
+        <h2 id="heroDateTitle" class="font-serif text-2xl sm:text-3xl font-semibold mb-1">Rabu, 23 Desember 2026</h2>
+        <p id="heroThemeText" class="text-sm sm:text-base mb-4" style="color: var(--muted);">Memuat tema doa hari ini...</p>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="goToFokusBtn" class="btn-accent px-4 py-2.5 rounded-xl text-sm shadow-sm">Mulai Ruang Doa Fokus →</button>
+          <div class="px-3 py-2 rounded-xl soft-box text-xs flex items-center gap-2">
+            <span style="color: var(--muted);">Progres Pagi:</span>
+            <span id="progressCountText" class="font-semibold">0/6</span>
+          </div>
+          <span id="feedStatusBadge" class="text-xs px-2.5 py-1.5 rounded-xl soft-box" style="color: var(--muted);">Siklus Lokal</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Kolom Kiri -->
+        <div class="lg:col-span-2 space-y-5">
+          <!-- Pujian Pengantar -->
+          <div class="card p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Pujian Pengantar</p>
+                <h3 id="dashSongTitle" class="font-serif text-lg font-semibold mt-0.5">—</h3>
+                <p id="dashSongArtist" class="text-xs" style="color: var(--muted);">—</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="shuffleSongBtn" class="px-3 py-2 rounded-xl soft-box text-xs font-medium">↻ Ganti</button>
+                <button id="openDashSingBtn" class="btn-accent px-3 py-2 rounded-xl text-xs">♪ Nyanyi</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transisi Selah -->
+          <div class="card p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Transisi • Jeda Hening (Selah)</p>
+                <p class="text-xs mt-0.5" style="color: var(--muted);">Ambil 60 detik hening di antara Tiang 3 dan Kerapuhan 1.</p>
+              </div>
+              <button id="bellToggleBtn" class="px-3 py-1.5 rounded-xl soft-box text-xs font-medium">🔔 Aktif</button>
+            </div>
+            <div class="flex items-center gap-4">
+              <div id="dashBreathRing" class="breath-ring w-16 h-16 rounded-full flex items-center justify-center font-mono text-lg font-semibold pill-accent border shrink-0" style="border-color: var(--border);">60s</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="selahStartBtn" class="btn-accent px-4 py-2 rounded-xl text-xs">Mulai Hening</button>
+                <button id="selahResetBtn" class="px-3 py-2 rounded-xl soft-box text-xs font-medium">Ulang</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Syafaat Kota & Masyarakat -->
+          <div class="card p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Tiang 2 • Syafaat Kota & Masyarakat</p>
+                <h3 class="font-semibold text-base mt-0.5">Kabar Wilayah Hari Ini</h3>
+              </div>
+            </div>
+            <div id="dashNewsList" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan -->
+        <div class="space-y-5">
+          <div class="card p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="font-semibold text-sm">Syafaat Jemaat Hari Ini</h3>
+              <button data-goto="jemaat" class="text-xs font-medium" style="color: var(--accent);">Kelola →</button>
+            </div>
+            <div id="dashJemaatList" class="space-y-2.5 text-sm"></div>
+            <div id="dashCategoryBars" class="mt-4 pt-3 border-t space-y-2" style="border-color: var(--border);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: FOKUS -->
+    <section id="tab-fokus" class="tab-panel hidden space-y-5">
+      <div class="card p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p id="fokusMetaLabel" class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Masa Adven • Siklus Harian</p>
+            <h2 id="fokusDateHeading" class="font-serif text-xl sm:text-2xl font-semibold mt-0.5">Rabu, 23 Desember 2026</h2>
+          </div>
+          <div class="flex items-center gap-1 p-1 rounded-2xl soft-box">
+            <button data-slot="pagi" class="slot-btn px-3.5 py-1.5 rounded-xl text-sm font-medium transition">Pagi</button>
+            <button data-slot="siang" class="slot-btn px-3.5 py-1.5 rounded-xl text-sm font-medium transition">Siang</button>
+            <button data-slot="malam" class="slot-btn px-3.5 py-1.5 rounded-xl text-sm font-medium transition">Malam</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="fokusCardsContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB: JEMAAT -->
+    <section id="tab-jemaat" class="tab-panel hidden space-y-5">
+      <div class="card p-5">
+        <h2 class="font-serif text-xl font-semibold mb-1">Buku Doa Jemaat</h2>
+        <p class="text-xs mb-4" style="color: var(--muted);">Daftar ini tersimpan otomatis di perangkat dan tampil langsung di Kerapuhan 1.</p>
+        <form id="jemaatForm" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+          <input id="jemaatNameInput" type="text" placeholder="Nama jemaat" required class="sm:col-span-1 px-3 py-2 rounded-xl soft-box text-sm outline-none" />
+          <select id="jemaatCatInput" class="sm:col-span-1 px-3 py-2 rounded-xl soft-box text-sm outline-none">
+            <option value="Kesehatan">Kesehatan</option>
+            <option value="Keluarga">Keluarga</option>
+            <option value="Pekerjaan">Pekerjaan</option>
+            <option value="Pelayanan">Pelayanan</option>
+            <option value="Ucapan Syukur">Ucapan Syukur</option>
+          </select>
+          <input id="jemaatNoteInput" type="text" placeholder="Pokok doa singkat" required class="sm:col-span-2 px-3 py-2 rounded-xl soft-box text-sm outline-none" />
+          <button type="submit" class="sm:col-span-4 btn-accent py-2.5 rounded-xl text-sm">Tambahkan Pokok Doa Jemaat</button>
+        </form>
+      </div>
+      <div id="jemaatFullList" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB: PUJIAN -->
+    <section id="tab-pujian" class="tab-panel hidden space-y-5">
+      <div class="card p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="font-serif text-xl font-semibold">Pustaka Pujian</h2>
+            <p class="text-xs" style="color: var(--muted);">75 pujian & himne pilihan untuk mengawali doa fajar.</p>
+          </div>
+          <input id="songSearchInput" type="search" placeholder="Cari judul atau penyanyi..." class="w-full sm:w-64 px-3 py-2 rounded-xl soft-box text-sm outline-none" />
+        </div>
+        <div id="songLibraryList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[65vh] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- TAB: SETELAN -->
+    <section id="tab-setelan" class="tab-panel hidden space-y-5">
+      <div class="card p-5 space-y-4">
+        <div>
+          <h2 class="font-serif text-xl font-semibold">Pembaruan Otomatis 04.45 WITA</h2>
+          <p class="text-xs mt-1" style="color: var(--muted);">Saat URL <code>doa-harian.json</code> diisi, aplikasi otomatis menyegarkan ayat, pokok doa, dan 3 kabar wilayah setiap kali dibuka.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="feedUrlInput" type="url" placeholder="https://username.github.io/repo/doa-harian.json" class="flex-1 px-3 py-2 rounded-xl soft-box text-sm outline-none" />
+          <button id="saveFeedUrlBtn" class="btn-accent px-4 py-2 rounded-xl text-sm shrink-0">Simpan & Segarkan</button>
+        </div>
+      </div>
+
+      <div class="card p-5 space-y-3">
+        <h3 class="font-semibold text-base">Cadangan Data Lokal</h3>
+        <div class="flex flex-wrap gap-2">
+          <button id="exportJsonBtn" class="px-4 py-2 rounded-xl soft-box text-sm font-medium">Unduh Cadangan JSON</button>
+          <button id="resetAppBtn" class="px-4 py-2 rounded-xl text-sm font-medium border border-red-400/40 text-red-500">Reset ke Bawaan</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 border-t px-2 py-2 flex items-center justify-around" style="background: var(--surface); border-color: var(--border);">
+    <button data-tab="fajar" class="nav-btn-mob flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium"><span>⊞</span><span>Fajar</span></button>
+    <button data-tab="fokus" class="nav-btn-mob flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium"><span>📖</span><span>Fokus</span></button>
+    <button data-tab="jemaat" class="nav-btn-mob flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium"><span>👥</span><span>Jemaat</span></button>
+    <button data-tab="pujian" class="nav-btn-mob flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium"><span>♪</span><span>Pujian</span></button>
+    <button data-tab="setelan" class="nav-btn-mob flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium"><span>⚙</span><span>Setelan</span></button>
+  </nav>
+
+  <!-- Modal Mode Menyanyi -->
+  <div id="singModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card w-full max-w-md p-5 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Mode Menyanyi</p>
+          <h3 id="singModalTitle" class="font-serif text-xl font-semibold mt-0.5">—</h3>
+          <p id="singModalArtist" class="text-xs" style="color: var(--muted);">—</p>
+        </div>
+        <button id="closeSingModal" class="w-8 h-8 rounded-lg soft-box text-sm">✕</button>
+      </div>
+      <p class="text-sm leading-relaxed" style="color: var(--muted);">Gunakan tautan resmi di bawah ini untuk memutar audio/video lagu pengantar sebelum masuk ke doa hening.</p>
+      <div class="flex items-center gap-2">
+        <a id="singYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center btn-accent py-2.5 rounded-xl text-sm">Cari di YouTube ↗</a>
+        <button id="singCloseBtn2" class="px-4 py-2.5 rounded-xl soft-box text-sm font-medium">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full text-xs font-medium shadow-lg btn-accent"></div>
+
+  <script>
+    const STORAGE_KEY = 'kairos_doa_fajar_v3';
+
+    const VERSE_SUMMARIES = {
+      'Mazmur 24:1': 'Tuhanlah yang empunya bumi serta segala isinya, dan dunia serta yang diam di dalamnya.',
+      'Mazmur 19:2': 'Langit menceritakan kemuliaan Allah, dan cakrawala memberitakan pekerjaan tangan-Nya.',
+      '1 Timotius 2:1–2': 'Naikkanlah doa syafaat bagi semua orang dan para pemimpin supaya kita hidup tenang dan tenteram.',
+      'Filipi 4:6–7': 'Jangan khawatir, nyatakanlah keinginanmu dalam doa; damai sejahtera Allah akan memelihara hatimu.',
+      'Kolose 3:23–24': 'Apa pun yang kamu perbuat, perbuatlah dengan segenap hatimu seperti untuk Tuhan.',
+      'Kejadian 2:15': 'Tuhan menempatkan manusia untuk mengusahakan dan memelihara taman kehidupan dengan setia.',
+      'Ratapan 3:22–23': 'Tak berkesudahan kasih setia Tuhan, selalu baru tiap pagi; besar kesetiaan-Mu.',
+      'Efesus 4:32': 'Hendaklah kamu ramah seorang terhadap yang lain, penuh kasih mesra dan saling mengampuni.',
+      '1 Korintus 10:13': 'Allah setia dan tidak membiarkan kamu dicobai melampaui kekuatanmu.',
+      'Roma 12:12': 'Bersukacitalah dalam pengharapan, sabarlah dalam kesesakan, dan bertekunlah dalam doa.',
+      'Mazmur 55:18': 'Pada waktu petang, pagi, dan tengah hari aku cemas dan menangis; dan Ia mendengar suaraku.',
+      'Mazmur 4:9': 'Dengan tenteram aku mau membaringkan diri, lalu segera tidur, sebab hanya Engkau yang membuatku diam dengan aman.',
+      'Mazmur 121:4': 'Sesungguhnya tidak terlelap dan tidak tertidur Penjaga Israel.',
+      'Mazmur 103:1–2': 'Pujilah Tuhan, hai jiwaku, dan janganlah lupakan segala kebaikan-Nya.'
+    };
+
+    const WEEKLY_CYCLES = [
+      {
+        dayName: 'Minggu',
+        dayTheme: 'Perhentian Kudus & Ucapan Syukur di Rumah Tuhan',
+        verses: { tiang1: ['Mazmur 103:1–2', 'Mazmur 19:2'], tiang2: ['1 Timotius 2:1–2', 'Mazmur 24:1'], tiang3: ['Kolose 3:23–24', 'Kejadian 2:15'], rapuh1: ['Ratapan 3:22–23', 'Mazmur 24:1'], rapuh2: ['Efesus 4:32', 'Filipi 4:6–7'], rapuh3: ['1 Korintus 10:13', 'Roma 12:12'] },
+        tiang1Prompt: 'Tuhan, biarlah seluruh jiwa kami memuji Engkau (Mazmur 103:1–2) dalam kekaguman akan kemuliaan-Mu.',
+        tiang2Prompt: 'Kami berdoa bagi kota Denpasar, para pemimpin, dan setiap jemaat agar damai-Mu memerintah (1 Timotius 2:1–2).',
+        tiang3Prompt: 'Pakailah hidup kami hari ini untuk menjadi saksi kasih-Mu dengan segenap hati (Kolose 3:23–24).',
+        rapuh1Prompt: 'Kasih setia-Mu selalu baru pagi ini (Ratapan 3:22–23); cukupkanlah kekuatan dan ketenangan bagi kami.',
+        rapuh2Prompt: 'Lembutkan hati kami untuk mengampuni sebagaimana Engkau telah mengampuni kami (Efesus 4:32).',
+        rapuh3Prompt: 'Jaga langkah kami hari ini dan kuatkan pengharapan kami di dalam Engkau (Roma 12:12).',
+        examen: { tiang1: 'Hal apa yang paling membuatku bersyukur pagi ini?', tiang2: 'Siapa di kota ini yang perlu kudoakan dengan tulus?', tiang3: 'Bagaimana aku dapat melayani dengan hati yang murni hari ini?', rapuh1: 'Kecemasan apa yang ingin kuserahkan sekarang?', rapuh2: 'Adakah relasi yang perlu kubawa dalam pengampunan?', rapuh3: 'Di mana aku paling membutuhkan hikmat Tuhan hari ini?' }
+      },
+      {
+        dayName: 'Senin',
+        dayTheme: 'Menjaga Kekudusan & Kesetiaan di Tengah Karya',
+        verses: { tiang1: ['Mazmur 24:1', 'Kolose 3:23–24'], tiang2: ['1 Timotius 2:1–2', 'Filipi 4:6–7'], tiang3: ['Kejadian 2:15', 'Kolose 3:23–24'], rapuh1: ['Ratapan 3:22–23', 'Mazmur 24:1'], rapuh2: ['Efesus 4:32', 'Filipi 4:6–7'], rapuh3: ['1 Korintus 10:13', 'Roma 12:12'] },
+        tiang1Prompt: 'Tuhan, Engkaulah yang empunya bumi dan segala isinya (Mazmur 24:1); biarlah setiap karya kami memuliakan-Mu.',
+        tiang2Prompt: 'Limpaahkan hikmat bagi para pemimpin masyarakat dan pekerja di Bali agar keadilan serta damai terwujud (1 Timotius 2:1–2).',
+        tiang3Prompt: 'Ajar kami mengusahakan dan memelihara tanggung jawab kami dengan tekun dan jujur (Kejadian 2:15).',
+        rapuh1Prompt: 'Di tengah kesibukan hari ini, biarlah kami tetap bersandar pada kasih setia-Mu yang baru setiap pagi (Ratapan 3:22–23).',
+        rapuh2Prompt: 'Lepaskan kami dari amarah dan kekecewaan; mampukan kami mengasihi dengan rendah hati (Efesus 4:32).',
+        rapuh3Prompt: 'Lindungi kami dari godaan untuk kompromi dan kuatkan iman kami (1 Korintus 10:13).',
+        examen: { tiang1: 'Apakah aku bekerja untuk dilihat manusia atau untuk Tuhan?', tiang2: 'Bagaimana kehadiranku bisa membawa damai hari ini?', tiang3: 'Tugas kecil apa yang perlu kukerjakan lebih setia?', rapuh1: 'Apakah aku sedang tergesa-gesa tanpa bersandar?', rapuh2: 'Siapa yang kata-katanya masih mengganjal di hatiku?', rapuh3: 'Tantangan apa yang perlu kuserahkan pada kekuatan Tuhan?' }
+      },
+      {
+        dayName: 'Selasa',
+        dayTheme: 'Kerendahan Hati & Damai Sejahtera dalam Relasi',
+        verses: { tiang1: ['Mazmur 19:2', 'Mazmur 103:1–2'], tiang2: ['Filipi 4:6–7', '1 Timotius 2:1–2'], tiang3: ['Kolose 3:23–24', 'Kejadian 2:15'], rapuh1: ['Ratapan 3:22–23', 'Filipi 4:6–7'], rapuh2: ['Efesus 4:32', 'Mazmur 103:1–2'], rapuh3: ['Roma 12:12', '1 Korintus 10:13'] },
+        tiang1Prompt: 'Langit menceritakan kemuliaan-Mu (Mazmur 19:2); ajar hati kami selalu kagum akan kebesaran-Mu.',
+        tiang2Prompt: 'Biarlah damai sejahtera-Mu yang melampaui akal menjaga kota dan keluarga-keluarga di sekitar kami (Filipi 4:6–7).',
+        tiang3Prompt: 'Bimbing perkataan dan sikap kami hari ini agar selaras dengan kehendak-Mu (Kolose 3:23–24).',
+        rapuh1Prompt: 'Cukupkanlah setiap kebutuhan rumah tangga dan pelayanan kami hari ini (Ratapan 3:22–23).',
+        rapuh2Prompt: 'Sembuhkan luka batin dan ajar kami saling mengampuni dengan penuh kasih mesra (Efesus 4:32).',
+        rapuh3Prompt: 'Jadikan kami sabar dalam kesesakan dan bertekun dalam doa sepanjang hari (Roma 12:12).',
+        examen: { tiang1: 'Keindahan Tuhan apa yang paling kusadari pagi ini?', tiang2: 'Kekhawatiran apa yang menghalangi damai sejahteraku?', tiang3: 'Siapa yang bisa kudengarkan lebih sabar hari ini?', rapuh1: 'Sudahkan aku bersyukur atas kecukupan hari ini?', rapuh2: 'Adakah sikap keras yang perlu kulunakkan?', rapuh3: 'Bagaimana aku tetap berpengharapan hari ini?' }
+      },
+      {
+        dayName: 'Rabu',
+        dayTheme: 'Ketekunan, Keheningan & Pemeliharaan Tuhan',
+        verses: { tiang1: ['Mazmur 24:1', 'Mazmur 19:2'], tiang2: ['1 Timotius 2:1–2', 'Filipi 4:6–7'], tiang3: ['Kejadian 2:15', 'Kolose 3:23–24'], rapuh1: ['Ratapan 3:22–23', 'Mazmur 24:1'], rapuh2: ['Efesus 4:32', 'Filipi 4:6–7'], rapuh3: ['1 Korintus 10:13', 'Roma 12:12'] },
+        tiang1Prompt: 'Tuhan, di tengah perjalanan hari ini kami berhenti sejenak mengakui Engkaulah Raja atas seluruh kehidupan kami (Mazmur 24:1).',
+        tiang2Prompt: 'Kami menaikkan syafaat bagi ketenangan kota, kesejahteraan warga, dan kebijaksanaan pemerintah (1 Timotius 2:1–2).',
+        tiang3Prompt: 'Biarlah setiap langkah pelayanan dan pekerjaan kami dikerjakan seperti untuk Tuhan sendiri (Kolose 3:23–24).',
+        rapuh1Prompt: 'Terima kasih sebab kesetiaan-Mu tidak pernah habis; beri kami kekuatan secukupnya untuk hari ini (Ratapan 3:22–23).',
+        rapuh2Prompt: 'Ampuni kelalaian kami dan beri keberanian untuk memulai lagi dengan hati yang bersih (Efesus 4:32).',
+        rapuh3Prompt: 'Sediakanlah jalan keluar dalam setiap pencobaan yang kami hadapi hari ini (1 Korintus 10:13).',
+        examen: { tiang1: 'Di mana aku merasakan kehadiran Tuhan saat hening tadi?', tiang2: 'Isu masyarakat mana yang paling menyentuh hatiku?', tiang3: 'Apakah ritme hidupku masih selaras dengan panggilan Tuhan?', rapuh1: 'Bagian hidup mana yang sedang terasa lelah?', rapuh2: 'Siapa yang perlu kudoakan agar pulih relasinya?', rapuh3: 'Tuhan, di mana aku perlu perlindungan-Mu hari ini?' }
+      },
+      {
+        dayName: 'Kamis',
+        dayTheme: 'Kasih yang Melayani & Kesatuan Tubuh Kristus',
+        verses: { tiang1: ['Mazmur 103:1–2', 'Mazmur 24:1'], tiang2: ['Filipi 4:6–7', '1 Timotius 2:1–2'], tiang3: ['Kolose 3:23–24', 'Kejadian 2:15'], rapuh1: ['Ratapan 3:22–23', 'Mazmur 103:1–2'], rapuh2: ['Efesus 4:32', 'Roma 12:12'], rapuh3: ['1 Korintus 10:13', 'Filipi 4:6–7'] },
+        tiang1Prompt: 'Kami tidak mau melupakan segala kebaikan-Mu, Tuhan; nama-Mu kudus di atas segala nama (Mazmur 103:1–2).',
+        tiang2Prompt: 'Kiranya damai Kristus menaungi gereja-gereja dan masyarakat di Denpasar hari ini (Filipi 4:6–7).',
+        tiang3Prompt: 'Bentuklah hati kami agar setia merawat orang-orang yang Tuhan percayakan (Kejadian 2:15).',
+        rapuh1Prompt: 'Beri kami kepekaan untuk mensyukuri berkat sederhana dan berbagi dengan sesama (Ratapan 3:22–23).',
+        rapuh2Prompt: 'Jauhkan akar kepahitan dan tanamkan keramahan Kristus di dalam hati kami (Efesus 4:32).',
+        rapuh3Prompt: 'Pelihara hati dan pikiran kami di dalam Kristus Yesus sepanjang hari ini (Filipi 4:6–7).',
+        examen: { tiang1: 'Kebaikan Tuhan apa yang sering luput kusyukuri?', tiang2: 'Siapa pemimpin yang perlu kuangkat dalam doa?', tiang3: 'Siapa yang membutuhkan dukungan nyataku hari ini?', rapuh1: 'Apakah hatiku merasa cukup di dalam Tuhan?', rapuh2: 'Apakah aku siap meminta maaf jika perlu?', rapuh3: 'Hal apa yang perlu kuserahkan sebelum melangkah?' }
+      },
+      {
+        dayName: 'Jumat',
+        dayTheme: 'Kerapuhan, Salib & Anugerah Pemulihan',
+        verses: { tiang1: ['Mazmur 19:2', 'Mazmur 24:1'], tiang2: ['1 Timotius 2:1–2', 'Roma 12:12'], tiang3: ['Kolose 3:23–24', 'Kejadian 2:15'], rapuh1: ['Ratapan 3:22–23', 'Mazmur 24:1'], rapuh2: ['Efesus 4:32', 'Mazmur 103:1–2'], rapuh3: ['1 Korintus 10:13', 'Filipi 4:6–7'] },
+        tiang1Prompt: 'Segala kemuliaan hanya bagi-Mu, Tuhan, Pencipta dan Penebus hidup kami (Mazmur 19:2).',
+        tiang2Prompt: 'Pandanglah mereka yang tertindas, sakit, dan berduka di kota kami; nyatakanlah belas kasih-Mu (1 Timotius 2:1–2).',
+        tiang3Prompt: 'Biarkan kehendak-Mu yang sempurna mengarahkan setiap keputusan kami hari ini (Kolose 3:23–24).',
+        rapuh1Prompt: 'Dalam kerapuhan kami, besarlah kesetiaan-Mu menopang setiap langkah kami (Ratapan 3:22–23).',
+        rapuh2Prompt: 'Sebagaimana Kristus telah mengampuni kami, ajarlah kami melepaskan segala beban kesalahan (Efesus 4:32).',
+        rapuh3Prompt: 'Jangan biarkan kami berjalan sendirian; jadilah perisai dan kekuatan kami (1 Korintus 10:13).',
+        examen: { tiang1: 'Bagaimana salib Kristus meyakinkanku akan kasih-Nya?', tiang2: 'Siapa yang sedang lemah dan butuh doa syafaatku?', tiang3: 'Apa yang harus kukorbankan demi ketaatan?', rapuh1: 'Apakah aku menerima keterbatasanku dengan rendah hati?', rapuh2: 'Siapa yang perlu kuampuni hari ini?', rapuh3: 'Ketakutan apa yang ingin kutaruh di kaki salib?' }
+      },
+      {
+        dayName: 'Sabtu',
+        dayTheme: 'Penyedapan Jiwa & Persiapan Hari Ibadah',
+        verses: { tiang1: ['Mazmur 103:1–2', 'Mazmur 19:2'], tiang2: ['1 Timotius 2:1–2', 'Filipi 4:6–7'], tiang3: ['Kejadian 2:15', 'Kolose 3:23–24'], rapuh1: ['Ratapan 3:22–23', 'Mazmur 103:1–2'], rapuh2: ['Efesus 4:32', 'Filipi 4:6–7'], rapuh3: ['Roma 12:12', '1 Korintus 10:13'] },
+        tiang1Prompt: 'Tenangkanlah jiwa kami, Tuhan, agar kami kembali bersyukur atas segala karya tangan-Mu (Mazmur 103:1–2).',
+        tiang2Prompt: 'Persiapkan hati jemaat dan para pelayan Tuhan di seluruh Bali agar beribadah dalam roh dan kebenaran (1 Timotius 2:1–2).',
+        tiang3Prompt: 'Ajar kami merawat keluarga dan rumah kami dengan kasih yang hangat dan tulus (Kejadian 2:15).',
+        rapuh1Prompt: 'Pulihkan tenaga jiwa dan tubuh kami dengan damai sejahtera dari-Mu (Ratapan 3:22–23).',
+        rapuh2Prompt: 'Tutup hari ini dengan hati yang ringan, penuh pengampunan, dan tanpa beban tersisa (Efesus 4:32).',
+        rapuh3Prompt: 'Biarlah pengharapan kami menyala terang menyongsong hari esok (Roma 12:12).',
+        examen: { tiang1: 'Berkat apa sepanjang hari-hari terakhir yang patut kusyukuri?', tiang2: 'Doa apa yang ingin kunaikkan untuk ibadah esok?', tiang3: 'Bagaimana aku dapat menenangkan hati hari ini?', rapuh1: 'Apakah aku sudah cukup beristirahat di dalam Tuhan?', rapuh2: 'Adakah hal yang belum selesai di hatiku?', rapuh3: 'Pengharapan apa yang menguatkanku hari ini?' }
+      }
+    ];
+
+    const DEFAULT_NEWS = [
+      { id: 'n1', category: 'Lokal Bali', headline: 'Kesiapan cuaca & keselamatan aktivitas warga di Denpasar Selatan dan sekitarnya.', prayerPoint: 'Berdoa agar Tuhan melindungi setiap perjalanan, nelayan, dan pekerja lapangan dari bahaya cuaca.' },
+      { id: 'n2', category: 'Nasional', headline: 'Para pemimpin daerah & nasional dalam mengambil kebijakan ekonomi dan kesejahteraan publik.', prayerPoint: 'Berdoa agar Tuhan memberi hikmat, kejujuran, dan hati yang berpihak pada rakyat kecil.' },
+      { id: 'n3', category: 'Masyarakat', headline: 'Kerukunan antarwarga dan keluarga di tengah dinamika hidup akhir tahun.', prayerPoint: 'Berdoa agar damai sejahtera Kristus menjaga setiap rumah tangga dan lingkungan.' }
+    ];
+
+    const DEFAULT_SONGS = [
+      { id: 's1', title: 'Bapa Engkau Sungguh Baik', artist: 'Franky Sihombing' },
+      { id: 's2', title: 'Kumenyembah dalam Kudus Hadirat-Mu', artist: 'True Worshippers' },
+      { id: 's3', title: 'Sungguh Kubangga Bapa', artist: 'Nikita' },
+      { id: 's4', title: 'Seperti Rusa Rindu Sungai-Mu', artist: 'Herlin Pirena' },
+      { id: 's5', title: 'Tuhan Yesus Baik', artist: 'Welyar Kauntu' },
+      { id: 's6', title: 'Kasih Setia-Mu', artist: 'GMS Live' },
+      { id: 's7', title: 'Agunglah Kasih-Mu', artist: 'Sari Simorangkir' },
+      { id: 's8', title: 'Karya Terbesar', artist: 'Sari Simorangkir' },
+      { id: 's9', title: 'Allah Peduli', artist: 'Mike Mohede' },
+      { id: 's10', title: 'Janji-Mu Seperti Fajar', artist: 'Nikita' },
+      { id: 's11', title: 'Betapa Hatiku', artist: 'Nikita' },
+      { id: 's12', title: 'Hati Hamba', artist: 'Sari Simorangkir' },
+      { id: 's13', title: 'Mujizat Itu Nyata', artist: 'Maria Shandi' },
+      { id: 's14', title: 'Tuhan Pasti Sanggup', artist: 'Mike Mohede' },
+      { id: 's15', title: 'Bapa Sentuh Hatiku', artist: 'Maria Shandi' },
+      { id: 's16', title: 'Sejauh Timur Dari Barat', artist: 'Nikita' },
+      { id: 's17', title: 'Hatiku Percaya', artist: 'Edward Chen' },
+      { id: 's18', title: 'Tiada Seperti-Mu', artist: 'True Worshippers' },
+      { id: 's19', title: 'Bersyukur Selalu', artist: 'Edward Chen' },
+      { id: 's20', title: 'Indah Rencana-Mu Tuhan', artist: 'Herlin Pirena' },
+      { id: 's21', title: 'Engkaulah Kekuatanku', artist: 'True Worshippers' },
+      { id: 's22', title: 'Tuhan Yang Memulihkan', artist: 'GMS Live' },
+      { id: 's23', title: 'Sampai Akhir Hidupku', artist: 'JPCC Worship' },
+      { id: 's24', title: 'Kau Rajaku', artist: 'JPCC Worship' },
+      { id: 's25', title: 'Lebih Dalam Lagi', artist: 'Franky Sihombing' },
+      { id: 's26', title: 'Dengan Sayap-Mu', artist: 'Sari Simorangkir' },
+      { id: 's27', title: 'S’bab Kau Besar', artist: 'Franky Sihombing' },
+      { id: 's28', title: 'Kupercaya Janji-Mu', artist: 'JPCC Worship' },
+      { id: 's29', title: 'Yesus Kaulah Sahabatku', artist: 'JPCC Worship' },
+      { id: 's30', title: 'Dalam Yesus', artist: 'JPCC Worship' },
+      { id: 's31', title: 'Tuhan Selalu Menolongku', artist: 'Clarisa Dewi' },
+      { id: 's32', title: 'Ajarku Mengerti', artist: 'GMS Live' },
+      { id: 's33', title: 'Besar Setia-Mu', artist: 'Kidung Jemaat' },
+      { id: 's34', title: 'Ajaib Benar Anugerah', artist: 'Kidung Jemaat' },
+      { id: 's35', title: 'Yesus Kawan Yang Sejati', artist: 'Kidung Jemaat' },
+      { id: 's36', title: 'Bila Kulihat Bintang Gemerlapan', artist: 'Kidung Jemaat' },
+      { id: 's37', title: 'Sungguh Lembut Tuhan Yesus Memanggil', artist: 'Kidung Jemaat' },
+      { id: 's38', title: 'Di Jalan Hidupku', artist: 'Kidung Jemaat' },
+      { id: 's39', title: 'Tiap Langkahku', artist: 'NKB' },
+      { id: 's40', title: 'Jadikan Aku Hamba-Mu', artist: 'NKB' },
+      { id: 's41', title: 'Kumenangis Karena Kasih-Mu', artist: 'Franky Sihombing' },
+      { id: 's42', title: 'Hanya Dekat Allah Saja', artist: 'Sidney Mohede' },
+      { id: 's43', title: 'Kasih Bapa', artist: 'GMS Live' },
+      { id: 's44', title: 'Kuserahkan', artist: 'GMS Live' },
+      { id: 's45', title: 'Kagum Ku Akan Karya-Mu', artist: 'True Worshippers' },
+      { id: 's46', title: 'Sentuh Hatiku', artist: 'Jason' },
+      { id: 's47', title: 'Walau Ku Tak Dapat Melihat', artist: 'Gretha Sihombing' },
+      { id: 's48', title: 'Pertolongan-Mu', artist: 'Citra Scholastika' },
+      { id: 's49', title: 'Tak Terbatas', artist: 'NDX / NDC Worship' },
+      { id: 's50', title: 'Tetap Setia', artist: 'Maria Shandi' },
+      { id: 's51', title: 'Mengikut Yesus Keputusanku', artist: 'Himne Klasik' },
+      { id: 's52', title: 'Bapa Kami', artist: 'Kidung Klasik' },
+      { id: 's53', title: 'Suci, Suci, Suci', artist: 'Kidung Jemaat' },
+      { id: 's54', title: 'Datanglah Ya Sumber Rahmat', artist: 'Kidung Jemaat' },
+      { id: 's55', title: 'Tuhan Adalah Gembalaku', artist: 'Mazmur 23' },
+      { id: 's56', title: 'Ku Berbahagia', artist: 'Kidung Jemaat' },
+      { id: 's57', title: 'Biar Bumi Akan Berlalu', artist: 'Herlin Pirena' },
+      { id: 's58', title: 'Waktu Tuhan', artist: 'NDC Worship' },
+      { id: 's59', title: 'Ku Diberi Kuasa', artist: 'True Worshippers' },
+      { id: 's60', title: 'Hosanna', artist: 'Sidney Mohede' },
+      { id: 's61', title: 'Lingkupiku', artist: 'True Worshippers' },
+      { id: 's62', title: 'S’perti Yang Kau Ingini', artist: 'Nikita' },
+      { id: 's63', title: 'Tak Pernah Gagal', artist: 'Maria Shandi' },
+      { id: 's64', title: 'Roh Kudus Hadir Di Sini', artist: 'Sari Simorangkir' },
+      { id: 's65', title: 'Bapa Surgawi', artist: 'GMS Live' },
+      { id: 's66', title: 'Pribadi Yang Mengenal Hatiku', artist: 'Bezaliel Yehuda' },
+      { id: 's67', title: 'Tuhan Tak Pernah Janji', artist: 'Herlin Pirena' },
+      { id: 's68', title: 'Ku Brikan Syukurku', artist: 'Franky Sihombing' },
+      { id: 's69', title: 'Segala Puji Syukur', artist: 'True Worshippers' },
+      { id: 's70', title: 'S’gala Perkara', artist: 'JPCC Worship' },
+      { id: 's71', title: 'Kau Tuhan Yang Setia', artist: 'NDC Worship' },
+      { id: 's72', title: 'Mengenal-Mu', artist: 'JPCC Worship' },
+      { id: 's73', title: 'Hadirat-Mu Membawa Damai', artist: 'GMS Live' },
+      { id: 's74', title: 'Kuberserah', artist: 'True Worshippers' },
+      { id: 's75', title: 'Bapa Yang Kekal', artist: 'Julita Manik' }
+    ];
+
+    function getDefaultState() {
+      return {
+        theme: 'dark',
+        activeTab: 'fajar',
+        activeSlot: 'pagi',
+        songIndex: 0,
+        checkedSteps: {},
+        checkedNews: {},
+        jemaat: [
+          { id: 'j1', name: 'Bpk. Hendra & Kel.', category: 'Kesehatan', note: 'Pemulihan pasca rawat jalan & ketenangan keluarga.' },
+          { id: 'j2', name: 'Tim Pelayanan Ibadah', category: 'Pelayanan', note: 'Kesatuan hati dan hikmat dalam mempersiapkan ibadah minggu.' }
+        ],
+        feedUrl: '',
+        feedOverride: null
+      };
+    }
+
+    let state = loadState();
+    let selahTotal = 60;
+    let selahLeft = 60;
+    let selahInterval = null;
+    let bellEnabled = true;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        return { ...getDefaultState(), ...JSON.parse(raw) };
+      } catch {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const sync = document.getElementById('syncTextDesktop');
+        if (sync) sync.textContent = 'Tersimpan';
+      } catch (e) {
+        console.warn('Gagal menyimpan state:', e);
+      }
+    }
+
+    function getWitaInfo() {
+      const now = new Date();
+      const witaStr = now.toLocaleString('en-US', { timeZone: 'Asia/Makassar' });
+      const wita = new Date(witaStr);
+      const dayIndex = wita.getDay();
+      const dateKey = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Makassar' });
+      const dateLabel = now.toLocaleDateString('id-ID', { timeZone: 'Asia/Makassar', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const timeStr = now.toLocaleTimeString('id-ID', { timeZone: 'Asia/Makassar', hour: '2-digit', minute: '2-digit' }).replace('.', ':');
+      return { wita, dayIndex, dateKey, dateLabel, timeStr };
+    }
+
+    function getLiturgicalSeason(witaDate) {
+      const m = witaDate.getMonth() + 1;
+      const d = witaDate.getDate();
+      if ((m === 11 && d >= 29) || (m === 12 && d <= 24)) return 'Masa Adven';
+      if ((m === 12 && d >= 25) || (m === 1 && d <= 6)) return 'Masa Natal';
+      if (m === 3 || (m === 4 && d <= 4)) return 'Masa Prapaskah';
+      if (m === 4 || m === 5) return 'Masa Paskah';
+      return 'Masa Biasa';
+    }
+
+    function getActiveLiturgy() {
+      const info = getWitaInfo();
+      const base = WEEKLY_CYCLES[info.dayIndex] || WEEKLY_CYCLES[0];
+      const ov = state.feedOverride;
+      const merged = JSON.parse(JSON.stringify(base));
+      if (ov && (!ov.date || ov.date === info.dateKey)) {
+        if (ov.verses && typeof ov.verses === 'object') merged.verses = { ...merged.verses, ...ov.verses };
+        if (ov.examen && typeof ov.examen === 'object') merged.examen = { ...merged.examen, ...ov.examen };
+        ['dayTheme', 'tiang1Prompt', 'tiang2Prompt', 'tiang3Prompt', 'rapuh1Prompt', 'rapuh2Prompt', 'rapuh3Prompt'].forEach(k => {
+          if (ov[k]) merged[k] = ov[k];
+        });
+      }
+      return { info, season: getLiturgicalSeason(info.wita), liturgy: merged, isLiveFeed: Boolean(ov && ov.date === info.dateKey) };
+    }
+
+    function getActiveNews() {
+      const info = getWitaInfo();
+      if (state.feedOverride && state.feedOverride.date === info.dateKey && Array.isArray(state.feedOverride.newsItems) && state.feedOverride.newsItems.length > 0) {
+        return state.feedOverride.newsItems;
+      }
+      return DEFAULT_NEWS;
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+      const btn = document.getElementById('themeToggle');
+      if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      const active = document.getElementById(`tab-${tab}`);
+      if (active) active.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isAct = btn.dataset.tab === tab;
+        btn.style.background = isAct ? 'var(--accent-soft)' : 'transparent';
+        btn.style.color = isAct ? 'var(--accent-text)' : 'var(--muted)';
+      });
+      document.querySelectorAll('.nav-btn-mob').forEach(btn => {
+        const isAct = btn.dataset.tab === tab;
+        btn.style.background = isAct ? 'var(--accent-soft)' : 'transparent';
+        btn.style.color = isAct ? 'var(--accent-text)' : 'var(--muted)';
+      });
+    }
+
+    function renderAll() {
+      const { info, season, liturgy, isLiveFeed } = getActiveLiturgy();
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+      setText('heroCyclePill', `${season} • Siklus Harian`);
+      setText('heroClockPill', `${info.timeStr} WITA`);
+      setText('heroDateTitle', info.dateLabel);
+      setText('heroThemeText', liturgy.dayTheme);
+      setText('fokusMetaLabel', `${season} • Siklus Harian`);
+      setText('fokusDateHeading', info.dateLabel);
+      setText('feedStatusBadge', isLiveFeed ? '04.45 WITA ✓' : 'Siklus Lokal');
+
+      const dayChecked = state.checkedSteps[info.dateKey] || {};
+      const doneCount = ['tiang1', 'tiang2', 'tiang3', 'rapuh1', 'rapuh2', 'rapuh3'].filter(k => dayChecked[k]).length;
+      setText('progressCountText', `${doneCount}/6`);
+
+      const song = DEFAULT_SONGS[state.songIndex % DEFAULT_SONGS.length];
+      setText('dashSongTitle', song.title);
+      setText('dashSongArtist', song.artist);
+
+      renderNewsList();
+      renderJemaatSection();
+      renderPrayerCards(info, liturgy, dayChecked);
+      renderSongLibrary();
+
+      const feedInput = document.getElementById('feedUrlInput');
+      if (feedInput && document.activeElement !== feedInput) feedInput.value = state.feedUrl || '';
+    }
+
+    function renderNewsList() {
+      const container = document.getElementById('dashNewsList');
+      if (!container) return;
+      const items = getActiveNews();
+      const info = getWitaInfo();
+      const dayNews = state.checkedNews[info.dateKey] || {};
+      container.innerHTML = items.map(n => {
+        const done = Boolean(dayNews[n.id]);
+        return `
+          <div class="p-3.5 rounded-xl soft-box flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full pill-accent">${n.category}</span>
+              <p class="text-sm font-medium">${n.headline}</p>
+              <p class="text-xs" style="color: var(--muted);">${n.prayerPoint}</p>
+            </div>
+            <button data-news-id="${n.id}" class="news-toggle-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold ${done ? 'btn-accent' : 'card'}">${done ? 'Amin ✓' : 'Doakan'}</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderJemaatSection() {
+      const dash = document.getElementById('dashJemaatList');
+      const full = document.getElementById('jemaatFullList');
+      const bars = document.getElementById('dashCategoryBars');
+      if (dash) {
+        dash.innerHTML = state.jemaat.slice(0, 4).map(j => `
+          <div class="p-2.5 rounded-xl soft-box">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-medium text-xs">${j.name}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full pill-accent">${j.category}</span>
+            </div>
+            <p class="text-xs mt-1" style="color: var(--muted);">${j.note}</p>
+          </div>
+        `).join('') || `<p class="text-xs" style="color: var(--muted);">Belum ada pokok doa jemaat.</p>`;
+      }
+      if (bars) {
+        const counts = {};
+        state.jemaat.forEach(j => { counts[j.category] = (counts[j.category] || 0) + 1; });
+        const total = state.jemaat.length || 1;
+        bars.innerHTML = Object.entries(counts).map(([cat, c]) => `
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]" style="color: var(--muted);"><span>${cat}</span><span>${c}</span></div>
+            <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--surface-soft);">
+              <div class="h-full rounded-full" style="width:${Math.round((c / total) * 100)}%; background: var(--accent);"></div>
+            </div>
+          </div>
+        `).join('');
+      }
+      if (full) {
+        full.innerHTML = state.jemaat.map(j => `
+          <div class="card p-4 flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h4 class="font-semibold text-sm">${j.name}</h4>
+                <span class="text-[10px] px-2 py-0.5 rounded-full pill-accent">${j.category}</span>
+              </div>
+              <p class="text-xs mt-1" style="color: var(--muted);">${j.note}</p>
+            </div>
+            <button data-del-jemaat="${j.id}" class="del-jemaat-btn px-2.5 py-1 rounded-lg soft-box text-xs text-red-500">Hapus</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderPrayerCards(info, liturgy, dayChecked) {
+      document.querySelectorAll('.slot-btn').forEach(btn => {
+        const isAct = btn.dataset.slot === state.activeSlot;
+        btn.style.background = isAct ? 'var(--accent)' : 'transparent';
+        btn.style.color = isAct ? '#1c160d' : 'var(--muted)';
+      });
+
+      const container = document.getElementById('fokusCardsContainer');
+      if (!container) return;
+
+      if (state.activeSlot === 'siang') {
+        container.innerHTML = `
+          <div class="card p-6 space-y-3">
+            <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Doa Siang • Berhenti Sejenak</p>
+            <h3 class="font-serif text-xl font-semibold">Mazmur 55:18</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--muted);">${VERSE_SUMMARIES['Mazmur 55:18']}</p>
+            <p class="font-serif text-base leading-relaxed pt-2">Tuhan, di tengah kesibukan tengah hari ini, tenangkanlah pikiranku dan tuntunlah setiap keputusanku agar tetap memuliakan-Mu. Amin.</p>
+          </div>`;
+        return;
+      }
+
+      if (state.activeSlot === 'malam') {
+        container.innerHTML = `
+          <div class="card p-6 space-y-3">
+            <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Doa Malam • Lectio Divina</p>
+            <h3 class="font-serif text-xl font-semibold">Mazmur 4:9 & Mazmur 121:4</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--muted);">${VERSE_SUMMARIES['Mazmur 4:9']} ${VERSE_SUMMARIES['Mazmur 121:4']}</p>
+            <p class="font-serif text-base leading-relaxed pt-2">Terima kasih atas pemeliharaan-Mu sepanjang hari ini. Kuserahkan seluruh kekhawatiranku ke dalam tangan-Mu yang tidak pernah terlelap. Amin.</p>
+          </div>`;
+        return;
+      }
+
+      const steps = [
+        { key: 'tiang1', tag: 'Tiang 1 • Identitas & Pemujaan', title: 'Dikuduskanlah Nama-Mu', prompt: liturgy.tiang1Prompt },
+        { key: 'tiang2', tag: 'Tiang 2 • Kedaulatan & Syafaat Kota', title: 'Datanglah Kerajaan-Mu', prompt: liturgy.tiang2Prompt, extra: 'news' },
+        { key: 'tiang3', tag: 'Tiang 3 • Ketaatan & Panggilan', title: 'Jadilah Kehendak-Mu', prompt: liturgy.tiang3Prompt },
+        { key: 'rapuh1', tag: 'Kerapuhan 1 • Masa Kini & Kecukupan', title: 'Roti Secukupnya Hari Ini', prompt: liturgy.rapuh1Prompt, extra: 'jemaat' },
+        { key: 'rapuh2', tag: 'Kerapuhan 2 • Masa Lalu & Relasi', title: 'Pengampunan & Pemulihan', prompt: liturgy.rapuh2Prompt },
+        { key: 'rapuh3', tag: 'Kerapuhan 3 • Masa Depan & Penjagaan', title: 'Penjagaan & Pengharapan', prompt: liturgy.rapuh3Prompt }
+      ];
+
+      container.innerHTML = steps.map(s => {
+        const done = Boolean(dayChecked[s.key]);
+        const vList = liturgy.verses[s.key] || [];
+        const vHtml = vList.map(v => `<p class="text-xs leading-relaxed"><strong>${v}:</strong> ${VERSE_SUMMARIES[v] || ''}</p>`).join('');
+        let extraHtml = '';
+        if (s.extra === 'news') {
+          extraHtml = `<div class="mt-3 pt-3 border-t space-y-2" style="border-color: var(--border);">
+            <p class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--accent);">Syafaat Kota & Masyarakat</p>
+            ${getActiveNews().map(n => `<p class="text-xs" style="color: var(--muted);">• <strong>${n.category}:</strong> ${n.prayerPoint}</p>`).join('')}
+          </div>`;
+        } else if (s.extra === 'jemaat' && state.jemaat.length > 0) {
+          extraHtml = `<div class="mt-3 pt-3 border-t space-y-1.5" style="border-color: var(--border);">
+            <p class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--accent);">Syafaat Jemaat Hari Ini</p>
+            ${state.jemaat.slice(0, 4).map(j => `<p class="text-xs" style="color: var(--muted);">• <strong>${j.name}</strong> (${j.category}): ${j.note}</p>`).join('')}
+          </div>`;
+        }
+        return `
+          <div class="card p-5 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--accent);">${s.tag}</p>
+                <h3 class="font-serif text-xl font-semibold mt-0.5">${s.title}</h3>
+              </div>
+              <button data-step="${s.key}" class="step-check-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold ${done ? 'btn-accent' : 'soft-box'}">${done ? 'Amin ✓' : 'Amin'}</button>
+            </div>
+            <div class="p-3.5 rounded-xl soft-box space-y-1.5">${vHtml}</div>
+            <p class="font-serif text-base leading-relaxed">${s.prompt}</p>
+            <div class="p-3 rounded-xl soft-box">
+              <p class="text-[10px] font-semibold uppercase tracking-wider mb-1" style="color: var(--accent);">Pemeriksaan Batin (Examen)</p>
+              <p class="text-xs italic" style="color: var(--muted);">${(liturgy.examen && liturgy.examen[s.key]) || ''}</p>
+            </div>
+            ${extraHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSongLibrary() {
+      const container = document.getElementById('songLibraryList');
+      if (!container) return;
+      const q = (document.getElementById('songSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = DEFAULT_SONGS.filter(s => !q || s.title.toLowerCase().includes(q) || s.artist.toLowerCase().includes(q));
+      container.innerHTML = filtered.map(s => `
+        <div class="p-3 rounded-xl soft-box flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="font-medium text-sm truncate">${s.title}</p>
+            <p class="text-xs truncate" style="color: var(--muted);">${s.artist}</p>
+          </div>
+          <button data-sing-id="${s.id}" class="sing-lib-btn shrink-0 px-3 py-1.5 rounded-xl btn-accent text-xs">♪ Nyanyi</button>
+        </div>
+      `).join('');
+    }
+
+    function openSingModal(song) {
+      if (!song) return;
+      document.getElementById('singModalTitle').textContent = song.title;
+      document.getElementById('singModalArtist').textContent = song.artist;
+      const query = encodeURIComponent(`${song.title} ${song.artist}`);
+      document.getElementById('singYoutubeLink').href = `https://www.youtube.com/results?search_query=${query}`;
+      document.getElementById('singModal').classList.remove('hidden');
+    }
+
+    function playBell() {
+      if (!bellEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(528, ctx.currentTime);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 2.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 2.2);
+      } catch {}
+    }
+
+    function initEvents() {
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(state.theme);
+        saveState();
+      });
+
+      document.querySelectorAll('.nav-btn, .nav-btn-mob').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+      });
+
+      document.getElementById('goToFokusBtn').addEventListener('click', () => switchTab('fokus'));
+
+      document.getElementById('shuffleSongBtn').addEventListener('click', () => {
+        state.songIndex = (state.songIndex + 1) % DEFAULT_SONGS.length;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('openDashSingBtn').addEventListener('click', () => {
+        openSingModal(DEFAULT_SONGS[state.songIndex % DEFAULT_SONGS.length]);
+      });
+
+      document.getElementById('closeSingModal').addEventListener('click', () => document.getElementById('singModal').classList.add('hidden'));
+      document.getElementById('singCloseBtn2').addEventListener('click', () => document.getElementById('singModal').classList.add('hidden'));
+
+      document.querySelectorAll('.slot-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeSlot = btn.dataset.slot;
+          renderAll();
+        });
+      });
+
+      document.getElementById('bellToggleBtn').addEventListener('click', (e) => {
+        bellEnabled = !bellEnabled;
+        e.currentTarget.textContent = bellEnabled ? '🔔 Aktif' : '🔕 Nonaktif';
+      });
+
+      document.getElementById('selahStartBtn').addEventListener('click', () => {
+        const ring = document.getElementById('dashBreathRing');
+        const btn = document.getElementById('selahStartBtn');
+        if (selahInterval) {
+          clearInterval(selahInterval);
+          selahInterval = null;
+          btn.textContent = 'Lanjutkan';
+          return;
+        }
+        playBell();
+        btn.textContent = 'Jeda';
+        selahInterval = setInterval(() => {
+          selahLeft -= 1;
+          ring.textContent = `${selahLeft}s`;
+          ring.classList.toggle('breath-expand', selahLeft % 8 < 4);
+          if (selahLeft <= 0) {
+            clearInterval(selahInterval);
+            selahInterval = null;
+            selahLeft = selahTotal;
+            ring.textContent = '60s';
+            ring.classList.remove('breath-expand');
+            btn.textContent = 'Mulai Hening';
+            playBell();
+            showToast('Jeda hening selesai. Amin.');
+          }
+        }, 1000);
+      });
+
+      document.getElementById('selahResetBtn').addEventListener('click', () => {
+        clearInterval(selahInterval);
+        selahInterval = null;
+        selahLeft = selahTotal;
+        const ring = document.getElementById('dashBreathRing');
+        ring.textContent = '60s';
+        ring.classList.remove('breath-expand');
+        document.getElementById('selahStartBtn').textContent = 'Mulai Hening';
+      });
+
+      document.getElementById('jemaatForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('jemaatNameInput').value.trim();
+        const category = document.getElementById('jemaatCatInput').value;
+        const note = document.getElementById('jemaatNoteInput').value.trim();
+        if (!name || !note) return;
+        state.jemaat.unshift({ id: 'j' + Date.now(), name, category, note });
+        saveState();
+        e.target.reset();
+        renderAll();
+        showToast('Pokok doa jemaat ditambahkan.');
+      });
+
+      document.getElementById('songSearchInput').addEventListener('input', renderSongLibrary);
+
+      document.body.addEventListener('click', (e) => {
+        const stepBtn = e.target.closest('.step-check-btn');
+        if (stepBtn) {
+          const info = getWitaInfo();
+          if (!state.checkedSteps[info.dateKey]) state.checkedSteps[info.dateKey] = {};
+          const k = stepBtn.dataset.step;
+          state.checkedSteps[info.dateKey][k] = !state.checkedSteps[info.dateKey][k];
+          saveState();
+          renderAll();
+          return;
+        }
+        const newsBtn = e.target.closest('.news-toggle-btn');
+        if (newsBtn) {
+          const info = getWitaInfo();
+          if (!state.checkedNews[info.dateKey]) state.checkedNews[info.dateKey] = {};
+          const id = newsBtn.dataset.newsId;
+          state.checkedNews[info.dateKey][id] = !state.checkedNews[info.dateKey][id];
+          saveState();
+          renderNewsList();
+          return;
+        }
+        const delJemaat = e.target.closest('.del-jemaat-btn');
+        if (delJemaat) {
+          state.jemaat = state.jemaat.filter(j => j.id !== delJemaat.dataset.delJemaat);
+          saveState();
+          renderAll();
+          return;
+        }
+        const singBtn = e.target.closest('.sing-lib-btn');
+        if (singBtn) {
+          const song = DEFAULT_SONGS.find(s => s.id === singBtn.dataset.singId);
+          openSingModal(song);
+        }
+      });
+
+      document.getElementById('saveFeedUrlBtn').addEventListener('click', async () => {
+        state.feedUrl = document.getElementById('feedUrlInput').value.trim();
+        saveState();
+        if (!state.feedUrl) {
+          state.feedOverride = null;
+          renderAll();
+          showToast('Kembali ke siklus lokal.');
+          return;
+        }
+        await refreshDailyFeed(false);
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `cadangan-ruang-doa-kairos.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('resetAppBtn').addEventListener('click', () => {
+        state = getDefaultState();
+        saveState();
+        renderAll();
+        showToast('Data dikembalikan ke bawaan.');
+      });
+    }
+
+    async function refreshDailyFeed(silent = true) {
+      if (!state.feedUrl) return;
+      const syncTxt = document.getElementById('syncTextDesktop');
+      if (syncTxt && !silent) syncTxt.textContent = 'Memuat feed...';
+      try {
+        const sep = state.feedUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${state.feedUrl}${sep}_t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          state.feedOverride = data;
+          saveState();
+          renderAll();
+          if (!silent) showToast('Feed 04.45 WITA berhasil diperbarui.');
+        }
+      } catch (err) {
+        console.warn('Auto-refresh feed gagal:', err);
+        if (!silent) showToast('Tidak dapat memuat URL feed. Memakai siklus lokal.');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme(state.theme);
+      initEvents();
+      switchTab('fajar');
+      renderAll();
+      if (state.feedUrl) refreshDailyFeed(true);
+      setInterval(() => {
+        const info = getWitaInfo();
+        const clk = document.getElementById('heroClockPill');
+        if (clk) clk.textContent = `${info.timeStr} WITA`;
+      }, 30000);
+    });
+  </script>
+</body>
+</html>
