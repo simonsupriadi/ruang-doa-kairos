@@ -71,18 +71,32 @@ Susun JSON valid (tanpa markdown \`\`\`) untuk aplikasi Ruang Doa Kairos (${CHUR
   ]
 }`;
 
-  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
-  const res = await fetch(apiUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: 'application/json' }
-    })
-  });
+  const models = ['gemini-2.0-flash', 'gemini-1.5-flash-latest', 'gemini-2.5-flash'];
+  let payload = null;
+  let lastError = '';
 
-  if (!res.ok) throw new Error('Gemini API error: ' + res.status);
-  const payload = await res.json();
+  for (const model of models) {
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+    const res = await fetch(apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: 'application/json' }
+      })
+    });
+
+    if (res.ok) {
+      payload = await res.json();
+      console.log(`Berhasil memakai model: ${model}`);
+      break;
+    }
+    const errText = await res.text();
+    lastError = `${model} -> HTTP ${res.status}: ${errText}`;
+    console.warn(`Gagal (${lastError})`);
+  }
+
+  if (!payload) throw new Error('Semua model Gemini gagal. Terakhir: ' + lastError);
   const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
   const parsed = JSON.parse(rawText);
 
