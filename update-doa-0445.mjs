@@ -71,7 +71,7 @@ Susun JSON valid (tanpa markdown \`\`\`) untuk aplikasi Ruang Doa Kairos (${CHUR
   ]
 }`;
 
-  const models = ['gemini-2.0-flash', 'gemini-1.5-flash-latest', 'gemini-2.5-flash'];
+  const models = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.0-flash'];
   let payload = null;
   let lastError = '';
 
