@@ -1,0 +1,8 @@
+{
+     "name": "Ruang Doa Kairos",
+     "short_name": "Doa Kairos",
+     "start_url": "./",
+     "display": "standalone",
+     "background_color": "#14120f",
+     "theme_color": "#14120f"
+   }
