@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-23",
+  "updatedAt": "04.45 WITA",
+  "dayTheme": "Kasih setia Tuhan baru setiap pagi di tengah cuaca yang hangat, membawa pengharapan bagi kota Denpasar dan sesama.",
+  "verses": {
+    "tiang1": [
+      "Mazmur 24:1",
+      "Mazmur 19:2"
+    ],
+    "tiang2": [
+      "1 Timotius 2:1–2",
+      "Filipi 4:6–7"
+    ],
+    "tiang3": [
+      "Kolose 3:23–24",
+      "Kejadian 2:15"
+    ],
+    "rapuh1": [
+      "Ratapan 3:22–23",
+      "Mazmur 24:1"
+    ],
+    "rapuh2": [
+      "Efesus 4:32",
+      "Filipi 4:6–7"
+    ],
+    "rapuh3": [
+      "1 Korintus 10:13",
+      "Roma 12:12"
+    ]
+  },
+  "tiang1Prompt": "Tuhan, bumi dan segala isinya adalah kepunyaan-Mu. Hari ini, saat matahari terbit di Denpasar, segala ciptaan menceritakan kemuliaan-Mu dan kami sujud menyembah kebesaran-Mu.",
+  "tiang2Prompt": "Bapa, kami berdoa bagi kota Denpasar dan para pemimpin bangsa. Berikan hikmat dan damai sejahtera-Mu menaungi setiap kebijakan, serta jaga keamanan masyarakat yang beraktivitas hari ini.",
+  "tiang3Prompt": "Ya Allah, mampukan kami mengerjakan setiap tugas dan pekerjaan hari ini dengan segenap hati seperti untuk Tuhan, serta bijak mengelola alam dan tanggung jawab yang Engkau percayakan.",
+  "rapuh1Prompt": "Tuhan, rahmat-Mu tidak pernah habis di dalam hidup kami. Di tengah cuaca yang gerah maupun tantangan hari ini, kami percaya pemeliharaan-Mu cukup dan sempurna.",
+  "rapuh2Prompt": "Bapa yang penuh kasih, ajarlah kami untuk saling mengampuni dan mengasihi sesama seperti Kristus telah mengampuni kami, serta jauhkan hati dari kecemasan dengan mengucap syukur.",
+  "rapuh3Prompt": "Ya Tuhan, kuatkan kami menghadapi setiap ujian dan pergumulan. Berikan ketekunan dalam doa dan pengharapan yang teguh bahwa Roh Kudus senantiasa menjaga langkah kami.",
+  "examen": {
+    "tiang1": "Sudahkah saya mengawali hari ini dengan mengingat bahwa segala sesuatu adalah milik Tuhan?",
+    "tiang2": "Bagaimana saya dapat membawa kedamaian bagi lingkungan dan sesama di kota ini hari ini?",
+    "tiang3": "Apakah saya telah bekerja dengan ketulusan hati dan rasa hormat kepada Allah?",
+    "rapuh1": "Di bagian mana saya masih meragukan penyertaan dan kecukupan Tuhan dalam hidup saya?",
+    "rapuh2": "Adakahkepahitan atau rasa tidak mengampuni yang perlu saya serahkan kepada Tuhan hari ini?",
+    "rapuh3": "Bagaimana saya menjaga pengharapan dan sukacita di tengah situasi yang melelahkan?"
+  },
+  "newsItems": [
+    {
+      "id": "n1",
+      "category": "Lokal Bali",
+      "headline": "Kondisi cuaca berawan gerah di Denpasar dan Badung serta prakiraan wilayah Bali menjelang akhir Desember 2026.",
+      "prayerPoint": "Doakan kesehatan warga Denpasar dan sekitarnya agar tetap bugar di tengah cuaca yang hangat, serta keselamatan dalam beraktivitas."
+    },
+    {
+      "id": "n2",
+      "category": "Nasional",
+      "headline": "Perkembangan situasi berita utama Indonesia hari ini yang terus dinamis menjelang pergantian tahun.",
+      "prayerPoint": "Doakan persatuan dan kedamaian bangsa Indonesia, serta kebijaksanaan bagi para pemimpin nasional."
+    },
+    {
+      "id": "n3",
+      "category": "Masyarakat",
+      "headline": "Aktivitas masyarakat Bali yang terus menggeliat melalui berbagai informasi harian dan dinamika sosial.",
+      "prayerPoint": "Doakan kerukunan antarwarga dan semangat gotong royong yang terus terpelihara di tengah masyarakat."
+    }
+  ]
+}
