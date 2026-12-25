@@ -48,11 +48,13 @@
       background: var(--bg);
       color: var(--text);
       font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 1.25rem;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
     }
     .soft-box {
       background: var(--surface-soft);
@@ -67,6 +69,13 @@
       background: var(--accent);
       color: #1c160d;
       font-weight: 600;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+    .btn-accent:hover {
+      filter: brightness(1.06);
+    }
+    .btn-accent:active {
+      transform: scale(0.98);
     }
     .breath-ring {
       transition: transform 1s ease-in-out, opacity 1s ease-in-out;
@@ -117,7 +126,7 @@
           <span id="heroCyclePill" class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full pill-accent">Siklus Harian</span>
           <span id="heroClockPill" class="text-xs font-medium px-3 py-1 rounded-full soft-box" style="color: var(--muted);">05:00 WITA</span>
         </div>
-        <h2 id="heroDateTitle" class="font-serif text-2xl sm:text-3xl font-semibold mb-1">Rabu, 23 Desember 2026</h2>
+        <h2 id="heroDateTitle" class="font-serif text-2xl sm:text-3xl font-semibold mb-1">Sabtu, 26 Desember 2026</h2>
         <p id="heroThemeText" class="text-sm sm:text-base mb-4" style="color: var(--muted);">Memuat tema doa hari ini...</p>
 
         <div class="flex flex-wrap items-center gap-2.5">
@@ -135,11 +144,11 @@
         <div class="lg:col-span-2 space-y-5">
           <!-- Pujian Pengantar -->
           <div class="card p-5">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
                 <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Pujian Pengantar</p>
-                <h3 id="dashSongTitle" class="font-serif text-lg font-semibold mt-0.5">—</h3>
-                <p id="dashSongArtist" class="text-xs" style="color: var(--muted);">—</p>
+                <h3 id="dashSongTitle" class="font-serif text-lg font-semibold mt-0.5 truncate">—</h3>
+                <p id="dashSongArtist" class="text-xs truncate" style="color: var(--muted);">—</p>
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <button id="shuffleSongBtn" class="px-3 py-2 rounded-xl soft-box text-xs font-medium">↻ Ganti</button>
@@ -197,8 +206,8 @@
       <div class="card p-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p id="fokusMetaLabel" class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Masa Adven • Siklus Harian</p>
-            <h2 id="fokusDateHeading" class="font-serif text-xl sm:text-2xl font-semibold mt-0.5">Rabu, 23 Desember 2026</h2>
+            <p id="fokusMetaLabel" class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Masa Natal • Siklus Harian</p>
+            <h2 id="fokusDateHeading" class="font-serif text-xl sm:text-2xl font-semibold mt-0.5">Sabtu, 26 Desember 2026</h2>
           </div>
           <div class="flex items-center gap-1 p-1 rounded-2xl soft-box">
             <button data-slot="pagi" class="slot-btn px-3.5 py-1.5 rounded-xl text-sm font-medium transition">Pagi</button>
@@ -290,9 +299,12 @@
         </div>
         <button id="closeSingModal" class="w-8 h-8 rounded-lg soft-box text-sm">✕</button>
       </div>
-      <p class="text-sm leading-relaxed" style="color: var(--muted);">Gunakan tautan resmi di bawah ini untuk memutar audio/video lagu pengantar sebelum masuk ke doa hening.</p>
+      <div id="singPlayerWrap" class="rounded-xl overflow-hidden soft-box aspect-video w-full flex items-center justify-center">
+        <iframe id="singIframe" class="w-full h-full border-0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Pemutar Pujian"></iframe>
+      </div>
+      <p class="text-xs leading-relaxed" style="color: var(--muted);">Tekan putar di atas atau buka langsung di YouTube jika pemutar tidak muncul di perangkat ini.</p>
       <div class="flex items-center gap-2">
-        <a id="singYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center btn-accent py-2.5 rounded-xl text-sm">Cari di YouTube ↗</a>
+        <a id="singYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center btn-accent py-2.5 rounded-xl text-sm">Buka di YouTube ↗</a>
         <button id="singCloseBtn2" class="px-4 py-2.5 rounded-xl soft-box text-sm font-medium">Selesai</button>
       </div>
     </div>
@@ -319,8 +331,8 @@
       'Mazmur 4:9': 'Dengan tenteram aku mau membaringkan diri, lalu segera tidur, sebab hanya Engkau yang membuatku diam dengan aman.',
       'Mazmur 121:4': 'Sesungguhnya tidak terlelap dan tidak tertidur Penjaga Israel.',
       'Mazmur 103:1–2': 'Pujilah Tuhan, hai jiwaku, dan janganlah lupakan segala kebaikan-Nya.',
-      'Matius 6:13': 'Karena Engkaulah yang empunya Kerajaan dan kuasa dan kemuliaan sampai selama-lamanya. Amin.',
-      '1 Tawarikh 29:11': 'Ya Tuhan, punya-Mulah kebesaran, kejayaan, kehormatan, kemasyhuran dan keagungan.'
+      'Matius 6:13b': 'Karena Engkaulah yang empunya Kerajaan dan kuasa dan kemuliaan sampai selama-lamanya. Amin.',
+      '1 Tawarikh 29:11': 'Ya Tuhan, punya-Mulah kebesaran dan kejayaan, kehormatan, kemasyhuran dan keagungan.'
     };
 
     const WEEKLY_CYCLES = [
@@ -749,11 +761,11 @@
         { key: 'rapuh3', tag: 'Kerapuhan 3 • Masa Depan & Penjagaan', title: 'Penjagaan & Pengharapan', prompt: liturgy.rapuh3Prompt },
         {
           key: 'doksologi',
-          tag: 'Penutup • Doksologi (Didache & Matius 6:13)',
+          tag: 'Penutup • Doksologi',
           title: 'Kerajaan, Kuasa & Kemuliaan',
-          prompt: 'Karena Engkaulah yang empunya Kerajaan dan kuasa dan kemuliaan sampai selama-lamanya. Amin.',
-          customVerses: ['Matius 6:13', '1 Tawarikh 29:11'],
-          customExamen: 'Dengan hati yang tenang, aku melangkah hari ini membawa pujian dan penyerahan penuh kepada Allah.'
+          prompt: 'Karena Engkaulah yang empunya Kerajaan dan kuasa dan kemuliaan sampai selama-lamanya. Biarlah seluruh hidup kami hari ini menjadi pujian bagi nama-Mu. Amin.',
+          customVerses: ['Matius 6:13b', '1 Tawarikh 29:11'],
+          customExamen: 'Dengan keyakinan bahwa segala kemuliaan milik Tuhan, langkah iman apa yang akan kuambil hari ini?'
         }
       ];
 
@@ -774,7 +786,7 @@
           </div>`;
         }
         const examenText = s.customExamen || (liturgy.examen && liturgy.examen[s.key]) || '';
-        return `
+        const cardHtml = `
           <div class="card p-5 space-y-3">
             <div class="flex items-start justify-between gap-3">
               <div>
@@ -792,6 +804,26 @@
             ${extraHtml}
           </div>
         `;
+        if (s.key === 'tiang3') {
+          const isRunning = Boolean(selahInterval);
+          return cardHtml + `
+          <div class="card p-5 border-dashed" style="border-color: var(--accent);">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="fokus-breath-ring breath-ring w-14 h-14 rounded-full flex items-center justify-center font-mono text-base font-semibold pill-accent border shrink-0" style="border-color: var(--border);">${selahLeft}s</div>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Transisi • Jeda Hening (Selah)</p>
+                  <p class="text-xs mt-0.5" style="color: var(--muted);">Ambil 60 detik hening sebelum masuk ke Kerapuhan 1.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button class="fokus-selah-start btn-accent px-4 py-2 rounded-xl text-xs">${isRunning ? 'Jeda' : (selahLeft < selahTotal ? 'Lanjutkan' : 'Mulai Hening')}</button>
+                <button class="fokus-selah-reset px-3 py-2 rounded-xl soft-box text-xs font-medium">Ulang</button>
+              </div>
+            </div>
+          </div>`;
+        }
+        return cardHtml;
       }).join('');
     }
 
@@ -817,7 +849,66 @@
       document.getElementById('singModalArtist').textContent = song.artist;
       const query = encodeURIComponent(`${song.title} ${song.artist}`);
       document.getElementById('singYoutubeLink').href = `https://www.youtube.com/results?search_query=${query}`;
+      const iframe = document.getElementById('singIframe');
+      if (iframe) iframe.src = `https://www.youtube.com/embed?listType=search&list=${query}&autoplay=1`;
       document.getElementById('singModal').classList.remove('hidden');
+    }
+
+    function closeSingModal() {
+      const iframe = document.getElementById('singIframe');
+      if (iframe) iframe.src = '';
+      document.getElementById('singModal').classList.add('hidden');
+    }
+
+    function updateSelahDisplays() {
+      const dashRing = document.getElementById('dashBreathRing');
+      const dashBtn = document.getElementById('selahStartBtn');
+      const expand = Boolean(selahInterval) && (selahLeft % 8 < 4);
+      if (dashRing) {
+        dashRing.textContent = `${selahLeft}s`;
+        dashRing.classList.toggle('breath-expand', expand);
+      }
+      if (dashBtn) {
+        dashBtn.textContent = selahInterval ? 'Jeda' : (selahLeft < selahTotal ? 'Lanjutkan' : 'Mulai Hening');
+      }
+      document.querySelectorAll('.fokus-breath-ring').forEach(r => {
+        r.textContent = `${selahLeft}s`;
+        r.classList.toggle('breath-expand', expand);
+      });
+      document.querySelectorAll('.fokus-selah-start').forEach(b => {
+        b.textContent = selahInterval ? 'Jeda' : (selahLeft < selahTotal ? 'Lanjutkan' : 'Mulai Hening');
+      });
+    }
+
+    function toggleSelahTimer() {
+      if (selahInterval) {
+        clearInterval(selahInterval);
+        selahInterval = null;
+        updateSelahDisplays();
+        return;
+      }
+      playBell();
+      selahInterval = setInterval(() => {
+        selahLeft -= 1;
+        if (selahLeft <= 0) {
+          clearInterval(selahInterval);
+          selahInterval = null;
+          selahLeft = selahTotal;
+          updateSelahDisplays();
+          playBell();
+          showToast('Jeda hening selesai. Amin.');
+          return;
+        }
+        updateSelahDisplays();
+      }, 1000);
+      updateSelahDisplays();
+    }
+
+    function resetSelahTimer() {
+      clearInterval(selahInterval);
+      selahInterval = null;
+      selahLeft = selahTotal;
+      updateSelahDisplays();
     }
 
     function playBell() {
@@ -864,8 +955,8 @@
         openSingModal(DEFAULT_SONGS[state.songIndex % DEFAULT_SONGS.length]);
       });
 
-      document.getElementById('closeSingModal').addEventListener('click', () => document.getElementById('singModal').classList.add('hidden'));
-      document.getElementById('singCloseBtn2').addEventListener('click', () => document.getElementById('singModal').classList.add('hidden'));
+      document.getElementById('closeSingModal').addEventListener('click', closeSingModal);
+      document.getElementById('singCloseBtn2').addEventListener('click', closeSingModal);
 
       document.querySelectorAll('.slot-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -879,43 +970,8 @@
         e.currentTarget.textContent = bellEnabled ? '🔔 Aktif' : '🔕 Nonaktif';
       });
 
-      document.getElementById('selahStartBtn').addEventListener('click', () => {
-        const ring = document.getElementById('dashBreathRing');
-        const btn = document.getElementById('selahStartBtn');
-        if (selahInterval) {
-          clearInterval(selahInterval);
-          selahInterval = null;
-          btn.textContent = 'Lanjutkan';
-          return;
-        }
-        playBell();
-        btn.textContent = 'Jeda';
-        selahInterval = setInterval(() => {
-          selahLeft -= 1;
-          ring.textContent = `${selahLeft}s`;
-          ring.classList.toggle('breath-expand', selahLeft % 8 < 4);
-          if (selahLeft <= 0) {
-            clearInterval(selahInterval);
-            selahInterval = null;
-            selahLeft = selahTotal;
-            ring.textContent = '60s';
-            ring.classList.remove('breath-expand');
-            btn.textContent = 'Mulai Hening';
-            playBell();
-            showToast('Jeda hening selesai. Amin.');
-          }
-        }, 1000);
-      });
-
-      document.getElementById('selahResetBtn').addEventListener('click', () => {
-        clearInterval(selahInterval);
-        selahInterval = null;
-        selahLeft = selahTotal;
-        const ring = document.getElementById('dashBreathRing');
-        ring.textContent = '60s';
-        ring.classList.remove('breath-expand');
-        document.getElementById('selahStartBtn').textContent = 'Mulai Hening';
-      });
+      document.getElementById('selahStartBtn').addEventListener('click', toggleSelahTimer);
+      document.getElementById('selahResetBtn').addEventListener('click', resetSelahTimer);
 
       document.getElementById('jemaatForm').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -933,12 +989,26 @@
       document.getElementById('songSearchInput').addEventListener('input', renderSongLibrary);
 
       document.body.addEventListener('click', (e) => {
+        if (e.target.closest('.fokus-selah-start')) {
+          toggleSelahTimer();
+          return;
+        }
+        if (e.target.closest('.fokus-selah-reset')) {
+          resetSelahTimer();
+          return;
+        }
         const stepBtn = e.target.closest('.step-check-btn');
         if (stepBtn) {
           const info = getWitaInfo();
           if (!state.checkedSteps[info.dateKey]) state.checkedSteps[info.dateKey] = {};
           const k = stepBtn.dataset.step;
-          state.checkedSteps[info.dateKey][k] = !state.checkedSteps[info.dateKey][k];
+          const nextVal = !state.checkedSteps[info.dateKey][k];
+          state.checkedSteps[info.dateKey][k] = nextVal;
+          // Sinkronisasi otomatis: Tiang 2 mencentang semua Syafaat Kota di dasbor
+          if (k === 'tiang2') {
+            if (!state.checkedNews[info.dateKey]) state.checkedNews[info.dateKey] = {};
+            getActiveNews().forEach(n => { state.checkedNews[info.dateKey][n.id] = nextVal; });
+          }
           saveState();
           renderAll();
           return;
