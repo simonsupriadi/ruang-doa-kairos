@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "updatedAt": "04.45 WITA",
-  "dayTheme": "Menyambut Sang Terang di Kota Denpasar dengan Hati yang Tenang dan Penuh Syukur",
+  "dayTheme": "Kasih setia Tuhan baru setiap pagi di tengah kehangatan hari yang baru di kota Denpasar.",
   "verses": {
     "tiang1": [
       "Mazmur 24:1",
@@ -28,38 +28,38 @@
       "Roma 12:12"
     ]
   },
-  "tiang1Prompt": "Tuhan, bumi dan segala isinya adalah kepunyaan-Mu, termasuk hari baru di Denpasar ini. Biarlah langit dan ciptaan hari ini menyatakan kemuliaan-Mu di tengah aktivitas kami.",
-  "tiang2Prompt": "Bapa, kami menyerahkan para pemimpin bangsa dan kota Denpasar ke dalam tangan-Mu. Berikanlah hikmat damai sejahtera dan lindungi setiap warga di penghujung tahun ini.",
-  "tiang3Prompt": "Tuhan Yesus, apa pun yang kami kerjakan hari ini, biarlah kami melakukannya dengan segenap hati seperti untuk Tuhan dan bukan untuk manusia.",
-  "rapuh1Prompt": "Ya Allah, kasih setia-Mu tidak pernah berkesudahan. Di tengah dinamika cuaca dan kebutuhan hidup hari ini, kami percaya pemeliharaan-Mu sempurna atas kami.",
-  "rapuh2Prompt": "Bapa, ampuni kelalaian kami. Lembutkan hati kami untuk saling mengampuni dan membawa damai sejahtera di tengah keluarga dan komunitas.",
-  "rapuh3Prompt": "Tuhan, jaga langkah kami dari segala marabahaya, kuatkan iman kami agar tetap bersukacita dalam pengharapan dan tekun dalam doa hari ini.",
+  "tiang1Prompt": "Ya Tuhan, bumi dan segala isinya adalah kepunyaan-Mu. Kami mengagungkan kebesaran-Mu yang terpancar melalui indahnya hari ini di Denpasar.",
+  "tiang2Prompt": "Bapa, kami berdoa bagi kota Denpasar dan para pemimpin kami, kiranya Engkau berikan hikmat, kedamaian, dan perlindungan atas setiap warga.",
+  "tiang3Prompt": "Tuhan, biarlah apa pun yang kami kerjakan hari ini kami lakukan dengan segenap hati untuk kemuliaan-Mu, seperti untuk Tuhan dan bukan untuk manusia.",
+  "rapuh1Prompt": "Di tengah segala dinamika dan kebutuhan hidup hari ini, kami bersyukur karena rahmat-Mu tidak pernah habis dan selalu baru setiap pagi.",
+  "rapuh2Prompt": "Ampuni kami, ya Tuhan, jika sering kali ada kekhawatiran yang menguasai hati kami. Berikanlah damai sejahtera-Mu yang melampaui segala akal.",
+  "rapuh3Prompt": "Tuhan, kuatkan dan jagalah langkah kami dalam menghadapi setiap tantangan hari ini, agar pengharapan kami tetap teguh di dalam Engkau.",
   "examen": {
-    "tiang1": "Sudahkah aku mengakui kedaulatan Tuhan atas setiap detik hariku hari ini?",
-    "tiang2": "Apakah aku sudah mendoakan kesejahteraan kota dan orang-orang di sekitarku?",
-    "tiang3": "Apakah motivasi kerjaku hari ini murni untuk memuliakan Tuhan?",
-    "rapuh1": "Adakah kekuatiran hari esok yang masih merampas kedamaian pagiku?",
-    "rapuh2": "Apakah ada kepahitan yang perlu aku lepaskan hari ini melalui pengampunan?",
-    "rapuh3": "Di mana aku melihat penyertaan dan kesetiaan Tuhan di tengah kelemahanku?"
+    "tiang1": "Bagaimana aku melihat penyertaan Tuhan dalam nafas kehidupan yang aku terima pagi ini?",
+    "tiang2": "Sudahkah aku mendoakan kesejahteraan kota dan orang-orang di sekitarku hari ini?",
+    "tiang3": "Apakah sikap kerja dan pelayananku hari ini sudah mencerminkan kemuliaan bagi nama-Nya?",
+    "rapuh1": "Di bagian mana dari hidupku aku paling membutuhkan penyediaan dan kebaikan Tuhan hari ini?",
+    "rapuh2": "Adakah uneg-uneg atau kekhawatiran yang perlu aku serahkan sepenuhnya kepada Tuhan saat ini?",
+    "rapuh3": "Bagaimana aku bisa tetap bersukacita dan sabar dalam pengharapan di tengah kesibukan hari ini?"
   },
   "newsItems": [
     {
       "id": "n1",
       "category": "Lokal Bali",
-      "headline": "Prakiraan cuaca BMKG Bali 24 Desember 2026 mencatat kondisi berawan hingga potensi hujan ringan di beberapa wilayah Bali menjelang perayaan Natal.",
-      "prayerPoint": "Doakan keselamatan dan kelancaran mobilitas warga Denpasar dan sekitarnya yang beraktivitas di luar rumah."
+      "headline": "Kondisi cuaca dan dinamika aktivitas masyarakat Denpasar di penghujung Desember 2026.",
+      "prayerPoint": "Mari berdoa agar aktivitas warga di Denpasar berjalan lancar, aman, dan dilindungi oleh Tuhan di tengah cuaca apa pun."
     },
     {
       "id": "n2",
       "category": "Nasional",
-      "headline": "Indonesia bersiap menyambut momentum akhir tahun dengan fokus pada keamanan, ketertiban, dan kerukunan antarumat beragama.",
-      "prayerPoint": "Doakan stabilitas nasional dan keamanan seluruh wilayah Indonesia sepanjang libur akhir tahun."
+      "headline": "Perkembangan situasi aktual dan berita utama Indonesia hari ini.",
+      "prayerPoint": "Doakan kedamaian, persatuan, serta kebijakan yang adil bagi seluruh rakyat Indonesia."
     },
     {
       "id": "n3",
       "category": "Masyarakat",
-      "headline": "Semangat kebersamaan dan toleransi antarwarga semakin terasa di berbagai sudut kota dalam menyambut hari raya.",
-      "prayerPoint": "Doakan agar kasih Kristus nyata terpancar melalui kepedulian antarsesama di masyarakat."
+      "headline": "Semangat kebersamaan dan pelayanan kasih antarwarga di berbagai daerah.",
+      "prayerPoint": "Doakan agar kepedulian sosial terus bertumbuh dan membawa berkat bagi sesama yang membutuhkan pertolongan."
     }
   ]
 }
