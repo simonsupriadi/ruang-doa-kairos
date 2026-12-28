@@ -1,3 +1,4 @@
+```javascript
 /**
  * Skrip otomatis pembaruan doa harian & isu aktual (Denpasar/Bali & Nasional).
  * Dijalankan setiap pukul 04.45 WITA (20:45 UTC) via GitHub Actions.
@@ -20,6 +21,16 @@ async function fetchRssTitles(query, limit = 5) {
     .map(m => (m[1] || m[2] || '').trim())
     .filter(t => t && !t.includes('Google News'))
     .slice(0, limit);
+}
+
+function extractCleanJson(text) {
+  const cleaned = text.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+  const start = cleaned.indexOf('{');
+  const end = cleaned.lastIndexOf('}');
+  if (start === -1 || end === -1 || end <= start) {
+    throw new Error('Respons tidak mengandung objek JSON yang valid.');
+  }
+  return cleaned.slice(start, end + 1);
 }
 
 async function generateDailyJson() {
@@ -98,7 +109,7 @@ Susun JSON valid (tanpa markdown \`\`\`) untuk aplikasi Ruang Doa Kairos (${CHUR
 
   if (!payload) throw new Error('Semua model Gemini gagal. Terakhir: ' + lastError);
   const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-  const parsed = JSON.parse(rawText);
+  const parsed = JSON.parse(extractCleanJson(rawText));
 
   await fs.writeFile('doa-harian.json', JSON.stringify(parsed, null, 2), 'utf8');
   console.log(`Berhasil memperbarui doa-harian.json untuk ${today}`);
@@ -108,3 +119,4 @@ generateDailyJson().catch(err => {
   console.error(err);
   process.exit(1);
 });
+```
