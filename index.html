@@ -772,7 +772,10 @@
       container.innerHTML = steps.map(s => {
         const done = Boolean(dayChecked[s.key]);
         const vList = s.customVerses || liturgy.verses[s.key] || [];
-        const vHtml = vList.map(v => `<p class="text-xs leading-relaxed"><strong>${v}:</strong> ${VERSE_SUMMARIES[v] || ''}</p>`).join('');
+        const activeSummaries = (state.feedOverride && state.feedOverride.date === info.dateKey && state.feedOverride.verseSummaries)
+          ? { ...VERSE_SUMMARIES, ...state.feedOverride.verseSummaries }
+          : VERSE_SUMMARIES;
+        const vHtml = vList.map(v => `<p class="text-xs leading-relaxed"><strong>${v}:</strong> ${activeSummaries[v] || ''}</p>`).join('');
         let extraHtml = '';
         if (s.extra === 'news') {
           extraHtml = `<div class="mt-3 pt-3 border-t space-y-2" style="border-color: var(--border);">
