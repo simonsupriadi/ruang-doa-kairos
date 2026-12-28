@@ -57,8 +57,6 @@ function extractCleanJson(text) {
   }
   throw new Error('Objek JSON tidak lengkap (kurung kurawal penutup tidak ditemukan).');
 }
-  return cleaned.slice(start, end + 1);
-}
 
 async function generateDailyJson() {
   if (!GEMINI_API_KEY) throw new Error('GEMINI_API_KEY belum diset.');
