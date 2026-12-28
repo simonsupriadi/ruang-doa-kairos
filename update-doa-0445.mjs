@@ -1,4 +1,3 @@
-```javascript
 /**
  * Skrip otomatis pembaruan doa harian & isu aktual (Denpasar/Bali & Nasional).
  * Dijalankan setiap pukul 04.45 WITA (20:45 UTC) via GitHub Actions.
@@ -41,25 +40,29 @@ async function generateDailyJson() {
     fetchRssTitles('Indonesia berita utama hari ini', 4)
   ]);
 
-  const combinedTitles = [...baliNews, ...nationalNews].slice(0, 6);
+  const prompt = `Tanggal hari ini: ${today} (${CITY}).
+Berita Bali terkini: ${baliNews.join(' | ') || 'Aktivitas masyarakat dan cuaca Denpasar'}
+Berita Nasional terkini: ${nationalNews.join(' | ') || 'Dinamika bangsa dan pemerintahan Indonesia'}
 
-  const prompt = `
-Hari ini tanggal ${today} di ${CITY}.
-Berikut beberapa judul berita aktual hari ini:
-${combinedTitles.map((t, i) => `${i + 1}. ${t}`).join('\n')}
+Susun JSON valid (tanpa markdown \`\`\`) untuk aplikasi Ruang Doa Kairos (${CHURCH}).
+PENTING: Pilih ayat-ayat Alkitab yang BERVARIASI dan SEGAR setiap hari (jangan mengulang ayat yang sama terus-menerus; gunakan kekayaan Mazmur, Yesaya, Injil, Surat Paulus, dll.) yang relevan dengan tema dan berita hari ini. Sertakan ringkasan/kutipan singkat isi setiap ayat tersebut di dalam objek "verseSummaries".
 
-Susun JSON valid (tanpa markdown \`\`\`) untuk aplikasi Ruang Doa Kairos (${CHURCH}) dengan struktur:
+Gunakan struktur JSON berikut:
 {
   "date": "${today}",
   "updatedAt": "04.45 WITA",
   "dayTheme": "tema doa pagi singkat yang hangat & mendalam",
   "verses": {
-    "tiang1": ["Mazmur 24:1", "Mazmur 19:2"],
-    "tiang2": ["1 Timotius 2:1–2", "Filipi 4:6–7"],
-    "tiang3": ["Kolose 3:23–24", "Kejadian 2:15"],
-    "rapuh1": ["Ratapan 3:22–23", "Mazmur 24:1"],
-    "rapuh2": ["Efesus 4:32", "Filipi 4:6–7"],
-    "rapuh3": ["1 Korintus 10:13", "Roma 12:12"]
+    "tiang1": ["Referensi ayat pujian/kemuliaan Tuhan 1", "Referensi ayat pujian 2"],
+    "tiang2": ["Referensi ayat syafaat kota/bangsa 1", "Referensi ayat syafaat 2"],
+    "tiang3": ["Referensi ayat ketaatan/panggilan 1", "Referensi ayat ketaatan 2"],
+    "rapuh1": ["Referensi ayat kecukupan/pemeliharaan 1", "Referensi ayat kecukupan 2"],
+    "rapuh2": ["Referensi ayat pengampunan/relasi 1", "Referensi ayat pengampunan 2"],
+    "rapuh3": ["Referensi ayat penjagaan/pengharapan 1", "Referensi ayat pengharapan 2"]
+  },
+  "verseSummaries": {
+    "Referensi ayat 1": "Kutipan atau ringkasan singkat isi ayat 1 dalam bahasa Indonesia (TB).",
+    "Referensi ayat 2": "Kutipan atau ringkasan singkat isi ayat 2 dalam bahasa Indonesia (TB)."
   },
   "tiang1Prompt": "doa singkat menyatu dengan ayat tiang1",
   "tiang2Prompt": "doa syafaat kota & pemimpin menyatu dengan ayat tiang2",
@@ -119,4 +122,3 @@ generateDailyJson().catch(err => {
   console.error(err);
   process.exit(1);
 });
-```
