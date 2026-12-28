@@ -61,6 +61,22 @@ function extractCleanJson(text) {
 async function generateDailyJson() {
   if (!GEMINI_API_KEY) throw new Error('GEMINI_API_KEY belum diset.');
 
+  // Baca ayat dari doa-harian.json hari sebelumnya agar tidak terulang
+  let previousVerses = [];
+  try {
+    const prevRaw = await fs.readFile('doa-harian.json', 'utf8');
+    const prevData = JSON.parse(prevRaw);
+    if (prevData && prevData.verses && typeof prevData.verses === 'object') {
+      previousVerses = Object.values(prevData.verses).flat().filter(Boolean);
+    }
+  } catch {
+    // Abaikan jika file belum ada atau belum valid
+  }
+
+  const avoidClause = previousVerses.length > 0
+    ? `\nJANGAN GUNAKAN ULANG ayat-ayat yang sudah dipakai kemarin berikut ini: ${previousVerses.join(', ')}.`
+    : '';
+
   const [baliNews, nationalNews] = await Promise.all([
     fetchRssTitles('Denpasar Bali hari ini', 4),
     fetchRssTitles('Indonesia berita utama hari ini', 4)
@@ -71,7 +87,7 @@ Berita Bali terkini: ${baliNews.join(' | ') || 'Aktivitas masyarakat dan cuaca D
 Berita Nasional terkini: ${nationalNews.join(' | ') || 'Dinamika bangsa dan pemerintahan Indonesia'}
 
 Susun JSON valid (tanpa markdown \`\`\`) untuk aplikasi Ruang Doa Kairos (${CHURCH}).
-PENTING: Pilih ayat-ayat Alkitab yang BERVARIASI dan SEGAR setiap hari (jangan mengulang ayat yang sama terus-menerus; gunakan kekayaan Mazmur, Yesaya, Injil, Surat Paulus, dll.) yang relevan dengan tema dan berita hari ini. Sertakan ringkasan/kutipan singkat isi setiap ayat tersebut di dalam objek "verseSummaries".
+PENTING: Pilih ayat-ayat Alkitab yang BERVARIASI dan SEGAR setiap hari (gunakan kekayaan Mazmur, Yesaya, Injil, Surat Paulus, Amsal, Yeremia, dll.) yang relevan dengan tema dan berita hari ini. Sertakan ringkasan/kutipan singkat isi setiap ayat tersebut di dalam objek "verseSummaries".${avoidClause}
 
 Gunakan struktur JSON berikut:
 {
