@@ -25,10 +25,38 @@ async function fetchRssTitles(query, limit = 5) {
 function extractCleanJson(text) {
   const cleaned = text.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
   const start = cleaned.indexOf('{');
-  const end = cleaned.lastIndexOf('}');
-  if (start === -1 || end === -1 || end <= start) {
+  if (start === -1) {
     throw new Error('Respons tidak mengandung objek JSON yang valid.');
   }
+  let depth = 0;
+  let inString = false;
+  let escape = false;
+  for (let i = start; i < cleaned.length; i++) {
+    const ch = cleaned[i];
+    if (escape) {
+      escape = false;
+      continue;
+    }
+    if (ch === '\\' && inString) {
+      escape = true;
+      continue;
+    }
+    if (ch === '"') {
+      inString = !inString;
+      continue;
+    }
+    if (!inString) {
+      if (ch === '{') depth++;
+      else if (ch === '}') {
+        depth--;
+        if (depth === 0) {
+          return cleaned.slice(start, i + 1);
+        }
+      }
+    }
+  }
+  throw new Error('Objek JSON tidak lengkap (kurung kurawal penutup tidak ditemukan).');
+}
   return cleaned.slice(start, end + 1);
 }
 
