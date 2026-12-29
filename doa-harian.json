@@ -1,79 +1,79 @@
 {
   "date": "2026-12-29",
   "updatedAt": "04.45 WITA",
-  "dayTheme": "Damai Sejahtera di Tengah Musim Penghujung Tahun",
+  "dayTheme": "Kasih Setia Tuhan yang Memelihara Langkah Kita di Penghujung Tahun",
   "verses": {
     "tiang1": [
-      "Mazmur 103:1-2",
-      "1 Tawarikh 16:34"
+      "Mazmur 145:3",
+      "Mazmur 95:6"
     ],
     "tiang2": [
-      "1 Timotius 2:1-2",
-      "Mazmur 122:6-7"
+      "Yeremia 29:7",
+      "1 Timotius 2:1-2"
     ],
     "tiang3": [
-      "Amsal 3:5-6",
-      "Roma 12:12"
+      "Mikha 6:8",
+      "Kolose 3:23"
     ],
     "rapuh1": [
-      "Filipi 4:6",
-      "Matius 6:33"
+      "Latsiran 3:22-23",
+      "Filipi 4:19"
     ],
     "rapuh2": [
-      "Kolose 3:13",
-      "Matius 6:14"
+      "Efesus 4:32",
+      "1 Petrus 4:8"
     ],
     "rapuh3": [
-      "Mazmur 46:2",
-      "Yesaya 41:10"
+      "Mazmur 121:7-8",
+      "Roma 15:13"
     ]
   },
   "verseSummaries": {
-    "Mazmur 103:1-2": "Pujilah TUHAN, hai jiwaku, dan janganlah lupakan segala kebaikan-Nya.",
-    "1 Tawarikh 16:34": "Bersyukurlah kepada TUHAN, sebab Ia baik! Bahwasanya untuk selama-lamanya kasih setia-Nya.",
+    "Mazmur 145:3": "Besarlah TUHAN dan sangat terpuji, kebesarannya tidak terselami.",
+    "Mazmur 95:6": "Masuklah, marilah kita sujud menyembah, berlutut di hadapan TUHAN yang menjadikan kita.",
+    "Yeremia 29:7": "Usahakanlah kesejahteraan kota ke mana kamu Aku buang, dan berdoalah untuknya kepada TUHAN.",
     "1 Timotius 2:1-2": "Naikkanlah permohonan, doa, syafaat dan ucapan syukur untuk semua orang, untuk raja-raja dan semua pembesar.",
-    "Mazmur 122:6-7": "Berusahalah mencari kesejahteraan Yerusalem: biarlah orang-orang yang mencintaimu mendapat sentosa.",
-    "Amsal 3:5-6": "Percayalah kepada TUHAN dengan segenap hatimu, dan janganlah bersandar kepada pengertianmu sendiri.",
-    "Roma 12:12": "Bersukacitalah dalam pengharapan, sabarlah dalam kesesakan, dan bertekunlah dalam doa!",
-    "Filipi 4:6": "Janganlah hendaknya kamu khawatir tentang apa pun juga, tetapi nyatakanlah dalam segala hal keinginanmu kepada Allah.",
-    "Matius 6:33": "Tetapi carilah dahulu Kerajaan Allah dan kebenaran-Nya, maka semuanya itu akan ditambahkan kepadamu.",
-    "Kolose 3:13": "Sabarlah kamu seorang terhadap yang lain, dan ampunilah seorang akan yang lain apabila yang seorang menaruh dendam terhadap yang lain.",
-    "Matius 6:14": "Karena jikalau kamu mengampuni kesalahan orang, Bapamu yang di surga akan mengampuni kamu juga.",
-    "Mazmur 46:2": "Allah itu bagi kita tempat perlindungan dan kekuatan, sebagai penolong dalam kesesakan sangat.",
-    "Yesaya 41:10": "Janganlah takut, sebab Aku menyertai engkau, janganlah bimbang, sebab Aku ini Allahmu."
+    "Mikha 6:8": "Ia telah memberitahukan kepadamu, ya manusia, apa yang baik: berlaku adil, mencintai kesetiaan, dan hidup dengan rendah hati.",
+    "Kolose 3:23": "Apa pun juga yang kamu perbuat, perbuatlah dengan segenap hatimu seperti untuk Tuhan dan bukan untuk manusia.",
+    "Latsiran 3:22-23": "Tak berkesudahan kasih setia TUHAN, tak habis-habisnya rahmat-Nya, selalu baru tiap pagi.",
+    "Filipi 4:19": "Allahku akan memenuhi segala keperluanmu menurut kekayaan dan kemuliaan-Nya dalam Kristus Yesus.",
+    "Efesus 4:32": "Hendaklah kamu ramah seorang terhadap yang lain, penuh kasih mesra dan saling mengampuni.",
+    "1 Petrus 4:8": "Kasihilah bersungguh-sungguh seorang akan yang lain, sebab kasih menutupi banyak sekali dosa.",
+    "Mazmur 121:7-8": "TUHAN akan menjaga engkau terhadap segala kecelakaan; Ia akan menjaga nyawamu.",
+    "Roma 15:13": "Semoga Allah sumber pengharapan memenuhi kamu dengan segala sukacita dan damai sejahtera."
   },
-  "tiang1Prompt": "Tuhan, jiwaku memuji Engkau di pagi hari ini atas segala kemurahan dan penyertaan-Mu sepanjang tahun yang hampir berlalu.",
-  "tiang2Prompt": "Bapa, kami membawa kota Denpasar, Bali, dan bangsa Indonesia ke dalam tangan-Mu. Berikan hikmat bagi aparat keamanan dan para pemimpin.",
-  "tiang3Prompt": "Ya Allah, mampukan kami untuk melangkah taat hari ini, bersandar sepenuhnya pada pimpinan Roh Kudus dan bukan pada kekuatan sendiri.",
-  "rapuh1Prompt": "Tuhan, bebaskan hati kami dari kekhawatiran cuaca ekstrem dan kebutuhan hidup, sebab Engkau Allah yang memelihara kami.",
-  "rapuh2Prompt": "Bapa, ajarkan kami untuk saling mengampuni dan merawat relasi dengan penuh kasih di tengah keluarga dan sesama.",
-  "rapuh3Prompt": "Tuhan Yesus, Engkau adalah tempat perlindungan kami yang aman. Lindungi dan kuatkan kami menghadapi setiap ketidakpastian dunia.",
+  "tiang1Prompt": "Ya Tuhan, Engkau Allah yang besar dan layak dipuji. Di penghujung tahun ini, kami sujud menyembah dan mengagungkan kebesaran nama-Mu yang ajaib.",
+  "tiang2Prompt": "Bapa, kami berdoa bagi kota Denpasar dan bangsa kami. Kiranya damai sejahtera dan hikmat-Mu turun atas para pemimpin dan masyarakat dalam menjaga ketertiban.",
+  "tiang3Prompt": "Tuhan, pimpinlah langkah kami untuk senantiasa berlaku adil, mencintai kesetiaan, dan melakukan segala pekerjaan dengan segenap hati bagi kemuliaan-Mu.",
+  "rapuh1Prompt": "Ya Allah, rahmat-Mu selalu baru tiap pagi. Kami mengucap syukur atas pemeliharaan-Mu yang mencukupkan segala kebutuhan kami hingga hari ini.",
+  "rapuh2Prompt": "Ajarlah kami, ya Tuhan, untuk saling mengampuni dan ramah satu sama lain, menghapus segala kepahitan dan hidup dalam kasih yang tulus.",
+  "rapuh3Prompt": "Tuhan, jagalah keluar masuk kami hari ini dan selamanya. Penuhi hati kami dengan pengharapan, sukacita, dan damai sejahtera-Mu yang melampaui akal.",
   "examen": {
-    "tiang1": "Kebaikan Tuhan apa yang paling nyata kulihat dalam hidupku akhir-akhir ini?",
-    "tiang2": "Bagaimana aku dapat menjadi pembawa damai bagi kota dan lingkunganku hari ini?",
-    "tiang3": "Di bidang apa aku masih sering mengandalkan kekuatanku sendiri alih-alih taat pada-Nya?",
-    "rapuh1": "Kekhawatiran apa yang perlu kuserahkan sepenuhnya kepada pemeliharaan Tuhan hari ini?",
-    "rapuh2": "Adakah kepahitan atau dendam yang masih tersisa dan perlu kubawa ke hadapan pengampunan-Nya?",
-    "rapuh3": "Di tengah situasi dunia yang bergejolak, di manakah aku mencari tempat perlindungan yang sejati?"
+    "tiang1": "Sudahkah aku meluangkan waktu khusus untuk memuji Tuhan hari ini?",
+    "tiang2": "Apakah aku turut mendoakan kedamaian dan kesejahteraan kota tempatku tinggal?",
+    "tiang3": "Bagaimana aku dapat menyatakan ketaatan dan integritas dalam pekerjaan hari ini?",
+    "rapuh1": "Di manakah aku telah melihat penyertaan dan pemeliharaan Tuhan dalam hidupku?",
+    "rapuh2": "Adakah relasi atau orang yang perlu aku ampuni dan kasihi hari ini?",
+    "rapuh3": "Apakah aku menyerahkan kekuatiranku dan bersandar sepenuhnya kepada pengharapan dari Tuhan?"
   },
   "newsItems": [
     {
       "id": "n1",
       "category": "Lokal Bali",
-      "headline": "Satpol PP Bali intensifkan patroli Natal dan Tahun Baru di Denpasar untuk jaga ketertiban.",
-      "prayerPoint": "Doakan para petugas di lapangan agar diberikan kesehatan, hikmat, dan ketegasan yang dilandasi kasih dalam menjaga keamanan Denpasar."
+      "headline": "Satpol PP Bali Tangani Tiga Kasus Selama Patroli Natal di Denpasar",
+      "prayerPoint": "Berdoa agar aparat keamanan dan ketertiban di Denpasar senantiasa diberikan hikmat, kesabaran, dan perlindungan dalam menjalankan tugas."
     },
     {
       "id": "n2",
-      "category": "Nasional",
-      "headline": "Pemerintah Indonesia tegaskan komitmen pertahanan mandiri dan bantah isu pembelian alutsista tertentu.",
-      "prayerPoint": "Doakan para pemimpin bangsa dan kementerian pertahanan agar diberikan kebijaksanaan dalam menjaga kedaulatan dan perdamaian Indonesia."
+      "category": "Lokal Bali",
+      "headline": "Prakiraan Cuaca BMKG dan Kondisi Liburan Akhir Tahun di Bali",
+      "prayerPoint": "Berdoa bagi keselamatan masyarakat dan wisatawan di Bali yang sedang beraktivitas di tengah dinamika cuaca akhir tahun."
     },
     {
       "id": "n3",
       "category": "Masyarakat",
-      "headline": "Kesiapsiagaan menghadapi cuaca ekstrem di penghujung tahun di berbagai wilayah Indonesia.",
-      "prayerPoint": "Doakan perlindungan Tuhan bagi masyarakat yang beraktivitas di luar ruangan dan kesiapan mitigasi bencana di seluruh penjuru negeri."
+      "headline": "Menjaga Kerukunan dan Ketertiban Umum Menjelang Pergantian Tahun",
+      "prayerPoint": "Berdoa agar masyarakat dapat saling menjaga toleransi, keamanan, dan kedamaian di lingkungan sosial masing-masing."
     }
   ]
 }
