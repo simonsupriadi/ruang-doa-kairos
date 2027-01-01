@@ -1,79 +1,79 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "updatedAt": "04.45 WITA",
-  "dayTheme": "Menutup Tahun dalam Perlindungan, Syukur, dan Penyerahan Total",
+  "dayTheme": "Melangkah di Tahun Baru dengan Iman Teguh, Perlindungan Tuhan, dan Semangat Kesetaraan",
   "verses": {
     "tiang1": [
-      "Mazmur 145:1-2",
-      "Mazmur 95:2-3"
+      "Mazmur 103:1-2",
+      "Yesaya 12:2"
     ],
     "tiang2": [
-      "1 Timotius 2:1-2",
-      "Yeremia 29:7"
+      "Mazmur 122:6",
+      "2 Tawarikh 7:14"
     ],
     "tiang3": [
-      "Pengkhotbah 7:8",
-      "Roma 13:11-12"
+      "Yesaya 6:8",
+      "Mikha 6:8"
     ],
     "rapuh1": [
-      "Mazmur 23:1-2",
-      "Filipi 4:19"
+      "Matius 6:33",
+      "Amsal 30:8"
     ],
     "rapuh2": [
-      "Kolose 3:13",
-      "Efesus 4:32"
+      "Galatia 3:28",
+      "Matius 6:14"
     ],
     "rapuh3": [
-      "Mazmur 121:7-8",
-      "Ratapan 3:22-23"
+      "Mazmur 46:2-3",
+      "Yesaya 41:10"
     ]
   },
   "verseSummaries": {
-    "Mazmur 145:1-2": "Aku akan mengagungkan Engkau, ya Allahku, ya Raja, dan aku akan memuji nama-Mu untuk seterusnya dan selamanya.",
-    "Mazmur 95:2-3": "Biarlah kita menghadap wajah-Nya dengan nyanyian syukur, bersorak-sorak bagi-Nya dengan mazmur. Sebab TUHAN adalah Allah yang besar dan Raja yang besar melampaui segala allah.",
-    "1 Timotius 2:1-2": "Pertama-tama aku menasihatkan: Naikkanlah permohonan, doa syafaat dan ucapan syukur untuk semua orang, untuk raja-raja dan untuk semua pembesar.",
-    "Yeremia 29:7": "Usahakanlah kesejahteraan kota ke mana kamu Aku buang, dan berdoalah untuk kota itu kepada TUHAN, sebab kesejahteraannya adalah kesejahteraanmu.",
-    "Pengkhotbah 7:8": "Akhir suatu perkara lebih baik daripada awalnya. Panjang sabar lebih baik daripada tinggi hati.",
-    "Roma 13:11-12": "Hal ini harus kamu lakukan, karena kamu mengetahui waktu, yaitu bahwa saatnya telah tiba bagi kamu untuk bangun dari tidur. Sebab keselamatan kita sekarang lebih dekat daripada waktu kita menjadi percaya.",
-    "Mazmur 23:1-2": "TUHAN adalah gembalaku, takkan kekurangan aku. Ia membaringkan aku di padang rumput yang hijau, Ia membimbing aku ke air yang tenang.",
-    "Filipi 4:19": "Allahku akan memenuhi segala keperluanmu menurut kekayaan dan kemuliaan-Nya dalam Kristus Yesus.",
-    "Kolose 3:13": "Sabarlah kamu seorang terhadap yang lain, dan ampunilah seorang akan yang lain apabila yang seorang menaruh dendam terhadap yang lain, sama seperti Tuhan telah mengampuni kamu, kamu perbuat jugalah demikian.",
-    "Efesus 4:32": "Hendaklah kamu ramah seorang terhadap yang lain, penuh kasih mesra dan saling mengampuni, sebagaimana Allah di dalam Kristus telah mengampuni kamu.",
-    "Mazmur 121:7-8": "TUHAN akan menjaga engkau terhadap segala kecelakaan; Ia akan menjaga nyawamu. TUHAN akan menjaga keluar masukmu dari sekarang sampai selamanya.",
-    "Ratapan 3:22-23": "Tak berkesudahan kasih setia TUHAN, tak habis-habisnya rahmat-Nya, selalu baru tiap pagi; besar kesetiaan-Mu!"
+    "Mazmur 103:1-2": "Pujilah TUHAN, hai jiwaku! Pujilah nama-Nya yang kudus dan janganlah lupakan segala kebaikan-Nya!",
+    "Yesaya 12:2": "Sungguh, Allah itu keselamatanku; aku percaya dengan tidak gemetar, sebab TUHAN ALLAH itu kekuatan dan mazmurku.",
+    "Mazmur 122:6": "Berdoalah untuk kesejahteraan kota: kiranya orang-orang yang mencintaimu mendapat sentosa dan ketenangan.",
+    "2 Tawarikh 7:14": "Jika umat-Ku merendahkan diri, berdoa, mencari wajah-Ku dan berbalik dari jalannya yang jahat, Aku akan menyembuhkan negeri mereka.",
+    "Yesaya 6:8": "Aku mendengar suara Tuhan berkata: 'Siapakah yang akan Kuutus?' Maka sahutku: 'Ini aku, utuslah aku!'",
+    "Mikha 6:8": "Telah diberitahukan kepadamu apa yang baik: berlaku adil, mencintai kesetiaan, dan hidup rendah hati di hadapan Allahmu.",
+    "Matius 6:33": "Carilah dahulu Kerajaan Allah dan kebenarannya, maka semuanya itu akan ditambahkan kepadamu.",
+    "Amsal 30:8": "Jauhkanlah dari padaku kebohongan; berikanlah kepadaku rezeki yang secukupnya.",
+    "Galatia 3:28": "Dalam Kristus tidak ada perbedaan pria atau wanita, sebab kamu semua adalah satu di dalam Kristus Yesus.",
+    "Matius 6:14": "Jikalau kamu mengampuni kesalahan orang, Bapa-Mu yang di sorga akan mengampuni kamu juga.",
+    "Mazmur 46:2-3": "Allah tempat perlindungan dan kekuatan kita; kita tidak takut sekalipun bumi berubah dan gunung-gunung bergoyang.",
+    "Yesaya 41:10": "Janganlah takut, sebab Aku menyertai engkau; Aku akan meneguhkan dan menolong engkau dengan tangan kanan-Ku."
   },
-  "tiang1Prompt": "Ya Tuhan, di penghujung tahun ini, hati kami meluap dengan syukur memuji kebesaran dan kesetiaan-Mu yang tak pernah berkesudahan.",
-  "tiang2Prompt": "Bapa, kami membawa kota Denpasar, Bali, serta bangsa Indonesia ke dalam tangan-Mu. Lindungi dari segala bencana seperti gempa, dan berikan hikmat bagi para pemimpin.",
-  "tiang3Prompt": "Tuhan, mampukan kami melangkah dengan bijaksana, menyelesaikan apa yang Kaupercayakan dan menyambut lembaran tahun baru dengan ketaatan penuh.",
-  "rapuh1Prompt": "Yesus, Engkau Gembala yang baik. Kami percaya pemeliharaan-Mu sempurna mencukupkan segala kebutuhan hidup kami di hari terakhir tahun ini.",
-  "rapuh2Prompt": "Bapa, mampukan kami untuk melepaskan segala kepahitan dan saling mengampuni, menutup tahun ini dengan hati yang bersih dan damai sejahtera.",
-  "rapuh3Prompt": "Tuhan, penjagaan-Mu sempurna atas hidup kami. Rahmat-Mu yang baru memberi kami penghabisan tahun yang penuh damai dan pengharapan yang teguh.",
+  "tiang1Prompt": "Mari mengawali tahun baru ini dengan memuji Tuhan atas segala kebaikan-Nya (Mazmur 103:1-2). Kita bersyukur karena Dialah keselamatan dan kekuatan kita yang membuat jiwa tak bergetar menghadapi masa depan (Yesaya 12:2).",
+  "tiang2Prompt": "Syafaatkan kesejahteraan untuk kota Denpasar, Bali, serta bangsa Indonesia (Mazmur 122:6). Kita berdoa agar masyarakat mau merendahkan diri dan mencari wajah Tuhan agar negeri kita dipulihkan dan diberkati (2 Tawarikh 7:14).",
+  "tiang3Prompt": "Menanggapi panggilan Tuhan di tahun yang baru ini, mari bersedia menjawab 'Ini aku, utuslah aku' (Yesaya 6:8). Komitmenkan diri untuk berlaku adil, mencintai kesetiaan, dan berjalan rendah hati di hadapan Allah (Mikha 6:8).",
+  "rapuh1Prompt": "Serahkan rasa khawatir akan pemenuhan kebutuhan di awal tahun ini. Utamakan Kerajaan Allah (Matius 6:33) dan mintalah kecukupan rezeki dengan hati yang jujur dan bersyukur (Amsal 30:8).",
+  "rapuh2Prompt": "Bawa relasi keluarga dan komunitas dalam doa. Mari melepaskan pengampunan agar kita pun diampuni (Matius 6:14) serta menghormati semangat kesetaraan dan kesatuan dalam Kristus tanpa membeda-bedakan (Galatia 3:28).",
+  "rapuh3Prompt": "Di tengah kecemasan akibat getaran gempa yang terasa hingga Bali baru-baru ini, pegang janji bahwa Allah adalah tempat perlindungan teguh sekalipun bumi bergoyang (Mazmur 46:2-3). Jangan takut karena Ia menyertai dan memegang tangan kita (Yesaya 41:10).",
   "examen": {
-    "tiang1": "Kebaikan apa saja yang paling saya syukuri dari Tuhan sepanjang tahun ini?",
-    "tiang2": "Bagaimana saya dapat terus mendoakan kesejahteraan kota dan bangsa saya hari ini?",
-    "tiang3": "Komitmen ketaatan apa yang ingin saya bawa masuk ke tahun yang baru?",
-    "rapuh1": "Di area mana saya perlu lebih lagi bersandar pada pemeliharaan Tuhan hari ini?",
-    "rapuh2": "Adakah relasi atau kepahitan yang perlu saya bereskan dan ampuni sebelum tahun berganti?",
-    "rapuh3": "Bagaimana saya merasakan perlindungan dan penyertaan Tuhan di tengah dinamika alam dan berita saat ini?"
+    "tiang1": "Kebaikan Tuhan apa di tahun lalu yang paling ingin saya syukuri saat memasuki hari pertama tahun 2027 ini?",
+    "tiang2": "Bagaimana saya bisa berkontribusi aktif membawa kedamaian dan kesembuhan bagi lingkungan kota saya?",
+    "tiang3": "Apakah saya siap dipakai Tuhan menjadi utusan-Nya yang bertindak adil dan setia di sepanjang tahun ini?",
+    "rapuh1": "Apakah ada rasa cemas tentang masa depan finansial yang perlu saya serahkan sepenuhnya kepada penyediaan Tuhan?",
+    "rapuh2": "Apakah saya sudah menghargai sesama dengan semangat kesetaraan dan mengampuni mereka yang pernah melukai saya?",
+    "rapuh3": "Ketika ancaman bencana alam atau ketidakpastian melanda, apakah saya berlari kepada Tuhan sebagai benteng perlindungan utama?"
   },
   "newsItems": [
     {
       "id": "n1",
       "category": "Lokal Bali",
-      "headline": "Gempa M4,6 Situbondo Terasa hingga Denpasar Bali",
-      "prayerPoint": "Berdoa agar Tuhan melindungi warga di Bali dan sekitarnya dari dampak gempa, serta memberikan ketenangan bagi masyarakat."
+      "headline": "Getaran Gempa Trenggalek M6,8 dan Situbondo M4,6 Terasa hingga Denpasar Bali",
+      "prayerPoint": "Mendoakan keselamatan warga Bali dan Jawa Timur, serta ketenangan masyarakat menghadapi potensi bencana alam di awal tahun."
     },
     {
       "id": "n2",
       "category": "Nasional",
-      "headline": "Peringatan Hari Ibu dan Stabilitas Pertahanan Nasional",
-      "prayerPoint": "Berdoa bagi peran kaum ibu di Indonesia dan hikmat bagi pemerintah dalam menjaga kedaulatan serta kedamaian bangsa."
+      "headline": "KemenPANRB Peringati Hari Ibu Fokus pada Semangat Kesetaraan dan Penghargaan Wastra Nusantara",
+      "prayerPoint": "Mendoakan keberdayaan perempuan Indonesia dan tegaknya kesetaraan gender dalam pembangunan bangsa dan pelayanan publik."
     },
     {
       "id": "n3",
       "category": "Masyarakat",
-      "headline": "Refleksi Akhir Tahun dan Kesiapan Menyongsong Tahun Baru",
-      "prayerPoint": "Berdoa agar masyarakat dapat merayakan pergantian tahun dengan aman, tertib, dan penuh semangat kebersamaan."
+      "headline": "Pemerintah Klarifikasi Isu Pembelian Alutsista dan Kebijakan Pertahanan Negara",
+      "prayerPoint": "Memohon hikmat bagi jajaran kementerian dan TNI agar senantiasa menjaga kedaulatan bangsa dengan integritas dan transparansi."
     }
   ]
 }
